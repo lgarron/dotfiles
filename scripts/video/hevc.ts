@@ -82,6 +82,7 @@ export async function hevc(args: ReturnType<typeof parseArgs>): Promise<void> {
             "--preset-import-file",
             "/Users/lgarron/Code/git/github.com/lgarron/dotfiles/exported/HandBrake/UserPresets.json", // TODO
           ],
+          ["--all-subtitles"],
           ["--preset", HANDBRAKE_PRESET],
           ["--quality", quality.toString()],
           ...heightParams,

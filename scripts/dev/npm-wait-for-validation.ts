@@ -22,7 +22,7 @@ import {
 import { byOption } from "../lib/optique.ts";
 import { sleepDuration } from "../lib/temporal/sleep.ts";
 
-const MAX_NUM_TRIES = 10;
+const MAX_NUM_TRIES = 30;
 const SKIP_IF_NOT_PACKAGE = "--skip-if-not-package" as const;
 
 const packageJSONSchema = zodObject({

@@ -267,7 +267,8 @@
 	"remote.SSH.useLocalServer": false,
 	"remote.SSH.remotePlatform": {
 		"Pythagoras.lan": "macOS",
-		"Pythagoras-ts.wyvern-climb.ts.net": "macOS"
+		"Pythagoras-ts.wyvern-climb.ts.net": "macOS",
+		"Styx.lan": "linux"
 	},
 	"remote.SSH.serverInstallPath": {
 		"Pythagoras.lan": "/Users/lgarron/.cache/vscode-server",

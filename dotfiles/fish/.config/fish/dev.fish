@@ -208,7 +208,7 @@ abbr -a pub "jj adpush main && jj empty-change main && \\
     make publish && \\
     tagpush && \\
     npm-wait-for-validation --skip-if-not-package && \\
-    repo version bump --commit dev
+    repo version bump --commit dev && jj adpush main
 "
 
 ## Web

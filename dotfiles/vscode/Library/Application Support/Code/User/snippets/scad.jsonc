@@ -72,6 +72,12 @@
 			"include <./node_modules/scad/engraving.scad>",
 		],
 	},
+	"Include `scad` package file: conditional": {
+		"prefix": "include <conditional",
+		"body": [
+			"include <./node_modules/scad/conditional.scad>",
+		],
+	},
 	"Include `variants` boilerplate": {
 		"prefix": "include <variants",
 		"body": [

@@ -1,5 +1,21 @@
 #!/usr/bin/env -S fish --no-config --
 
+######## vendor ########
+
+# This takes exactly two arguments, and no options. `--` is treated as an argument if it is passed.
+function _fish_strings_are_identical
+    set -l COUNT (count $argv)
+    if test "$COUNT" -ne 2
+        echo "Incorrect argument count ($COUNT) for `_fish_strings_are_identical`! $argv" >&2
+        return 2
+    end
+    # This makes me paranoid, but everything else I know is either unsafer or
+    # requires shelling out to a program.
+    test "$argv[1]" = "$argv[2]"
+end
+
+######## /vendor ########
+
 # Full `fish` path is hardcoded so it works outside the shell (e.g. using Karabiner). Note that a symlink at `$HOME/Dropbox` doesn't seem to work for this.
 set PARENT_FOLDER "$HOME/Dropbox/Screenshots/Germain Screenshots/Germain App Screenshots/"
 if not test -d $PARENT_FOLDER

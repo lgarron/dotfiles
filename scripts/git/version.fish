@@ -53,8 +53,29 @@ function previous_rust_version
     echo -n "v$PREVIOUS_VERSION"
 end
 
+function python_version
+    if not test -f pyproject.toml
+        return 1
+    end
+    if not set VERSION (cat pyproject.toml | toml2json | jq -r -e ".project.version")
+        return 1
+    end
+    echo -n "v$VERSION"
+end
+
+function previous_python_version
+    if not test -f pyproject.toml
+        return 1
+    end
+
+    if not set PREVIOUS_VERSION (git show HEAD~:pyproject.toml | toml2json | jq -r -e ".project.version")
+        return 1
+    end
+    echo -n "v$PREVIOUS_VERSION"
+end
+
 if contains -- --previous $argv
-    previous_js_version; or previous_rust_version
+    previous_js_version; or previous_rust_version; or previous_python_version
 else
-    js_version; or rust_version
+    js_version; or rust_version; or python_version
 end

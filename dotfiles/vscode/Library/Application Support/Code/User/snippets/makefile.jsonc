@@ -14,7 +14,7 @@
     "body": [
       ".PHOHY: deploy",
       "deploy: ${0:build}",
-      "\tbun x -- bun-dx --package @cubing/deploy deploy --"
+      "\tbun x --no-install -- deploy --"
     ],
     "description": "Deploy using @cubing/deploy"
   },
@@ -32,7 +32,7 @@
     "body": [
       ".PHONY: lint",
       "lint:",
-      "\tbun x -- bun-dx --package @biomejs/biome biome -- check"
+      "\tbun x --no-install -- biome check"
     ],
     "description": "Lint using `biome`"
   },
@@ -41,7 +41,7 @@
     "body": [
       ".PHONY: format",
       "format:",
-      "\tbun x -- bun-dx --package @biomejs/biome biome -- check --write"
+      "\tbun x --no-install -- biome check --write"
     ],
     "description": "Format using `biome`"
   },
@@ -50,7 +50,7 @@
     "body": [
       ".PHONY: lint-typescript",
       "lint-typescript:",
-      "\tbun x -- bun-dx --package typescript tsc -- --project ${1:./tsconfig.json}"
+      "\tbun x --no-install -- tsc --project ${1:./tsconfig.json}"
     ],
     "description": "Lint using `biome`"
   },
@@ -67,9 +67,9 @@
     "body": [
       ".PHONY: check-package.json",
       "check-package.json: build",
-      "\tbun x -- bun-dx --package @cubing/dev-config package.json -- check",
+      "\tbun x --no-install -- package.json -- check",
     ],
-    "description": "`bun x -- bun-dx --package @cubing/dev-config package.json -- check`"
+    "description": "`bun x --no-install -- package.json -- check`"
   },
   "clean & reset": {
     "prefix": "clean & reset",
@@ -86,47 +86,47 @@
     ],
     "description": "clean & reset (JS)"
   },
-  "bun-dx": {
-    "prefix": "dx",
+  "bun-x": {
+    "prefix": "bx",
     "body": [
-      "bun x -- bun-dx --package ${1} ${2:${1}} --${3}"
+      "bun x --no-install -- ${2:${1}} --${3}"
     ],
-    "description": "Invoke a dependency using `bun-dx`."
+    "description": "Invoke a dependency using `bun x`."
   },
-  "bun-dx (biome)": {
-    "prefix": "dx biome",
+  "bun x (biome)": {
+    "prefix": "bun x biome",
     "body": [
-      "bun x -- bun-dx --package @biomejs/biome biome --${1}"
+      "bun x --no-install -- biome check${1: --write}"
     ],
-    "description": "Invoke Biome using `bun-dx"
+    "description": "Invoke Biome using `bun x"
   },
-  "bun-dx (typescript)": {
-    "prefix": "dx typescript",
+  "bun x (typescript)": {
+    "prefix": "bun x typescript",
     "body": [
-      "bun x -- bun-dx --package typescript tsc -- --project ${1:./tsconfig.json}"
+      "bun x --no-install -- tsc --project ${1:./tsconfig.json}"
     ],
-    "description": "Invoke `typescript` using `bun-dx"
+    "description": "Invoke `typescript` using `bun x"
   },
-  "bun-dx (@cubing/dev-config package.json)": {
-    "prefix": "dx @cubing/dev-config package.json",
+  "bun x (@cubing/dev-config package.json)": {
+    "prefix": "bun x @cubing/dev-config package.json",
     "body": [
-      "bun x -- bun-dx --package @cubing/dev-config package.json --${1}"
+      "bun x --no-install -- package.json"
     ],
-    "description": "Invoke `@cubing/dev-config`'s `package.json` bin using `bun-dx"
+    "description": "Invoke `@cubing/dev-config`'s `package.json` bin using `bun x"
   },
-  "bun-dx (readme-cli-help)": {
-    "prefix": "dx readme-cli-help",
+  "bun x (readme-cli-help)": {
+    "prefix": "bun x readme-cli-help",
     "body": [
-      "bun x -- bun-dx --package readme-cli-help readme-cli-help --${1}"
+      "bun x --no-install -- readme-cli-help"
     ],
-    "description": "Invoke `readme-cli-help` using `bun-dx"
+    "description": "Invoke `readme-cli-help` using `bun x"
   },
-  "bun-dx (repo)": {
-    "prefix": "dx repo",
+  "bun x (repo)": {
+    "prefix": "bun x repo",
     "body": [
-      "bun x -- bun-dx --package @lgarron-bin/repo repo --${1}"
+      "bun x --no-install -- repo"
     ],
-    "description": "Invoke `repo` using `bun-dx"
+    "description": "Invoke `repo` using `bun x"
   },
   "publish (JS)": {
     "prefix": "publish",

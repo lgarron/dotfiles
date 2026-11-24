@@ -127,5 +127,15 @@
       "bun x -- bun-dx --package @lgarron-bin/repo repo --${1}"
     ],
     "description": "Invoke `repo` using `bun-dx"
+  },
+  "publish (JS)": {
+    "prefix": "publish",
+    "body": [
+      ".PHONY: publish",
+      "publish:",
+      "\tnpm whoami || npm login",
+      "\tnpm publish"
+    ],
+    "description": "`npm` publication dance."
   }
 }

@@ -25,10 +25,26 @@ import { STUDIO_DISPLAY_XDR } from "./common/index.ts";
 // BetterDisplay can't directly perform some changes, so we hardcode indices
 // from BetterDisplay:
 // https://github.com/waydabber/BetterDisplay/discussions/4920
-const StudioDisplayXDRModeIndex = {
-  LoDPI_2560x1440_120Hz: 83,
-  HiDPI_2560x1440_60Hz: 84,
-};
+async function getStudioDisplayXDRModeIndex() {
+  // We already have to hack around this based on the computer, so 🤷
+  const areWeOnPythagoras = (
+    await new PrintableShellCommand("hostname", []).text({
+      trimTrailingNewlines: "single-required",
+    })
+  )
+    .toLowerCase()
+    .startsWith("pythagoras");
+  if (areWeOnPythagoras) {
+    return {
+      LoDPI_2560x1440_120Hz: 112,
+      HiDPI_2560x1440_120Hz: 111,
+    };
+  }
+  return {
+    LoDPI_2560x1440_120Hz: 83,
+    HiDPI_2560x1440_60Hz: 84,
+  };
+}
 
 let allDevicesCachedPromise: Promise<(Display | VirtualScreen)[]> | undefined;
 function allDevicesListCached() {
@@ -77,18 +93,21 @@ async function toggleStudioDisplayXDR(display: Display | VirtualScreen) {
       styleText("blue", STUDIO_DISPLAY_XDR) +
       ". Only 2560x1440 will be used for the resolution.",
   );
-  const currentHiDPI = await display.boolean.get("hiDPI");
+  const [currentHiDPI, displayModeIndices] = await Promise.all([
+    display.boolean.get("hiDPI"),
+    await getStudioDisplayXDRModeIndex(),
+  ]);
   if (currentHiDPI) {
     await new PrintableShellCommand("betterdisplaycli", [
       "set",
       `--name=${STUDIO_DISPLAY_XDR}`,
-      `--displayModeNumber=${StudioDisplayXDRModeIndex.LoDPI_2560x1440_120Hz}`,
+      `--displayModeNumber=${displayModeIndices.LoDPI_2560x1440_120Hz}`,
     ]).shellOut();
   } else {
     await new PrintableShellCommand("betterdisplaycli", [
       "set",
       `--name=${STUDIO_DISPLAY_XDR}`,
-      `--displayModeNumber=${StudioDisplayXDRModeIndex.HiDPI_2560x1440_60Hz}`,
+      `--displayModeNumber=${displayModeIndices.HiDPI_2560x1440_120Hz ?? displayModeIndices.HiDPI_2560x1440_60Hz}`,
     ]).shellOut();
   }
 }

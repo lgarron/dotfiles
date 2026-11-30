@@ -130,6 +130,7 @@ export function parseArgs() {
             description: message`Do not use \`rd=6\ and \`ssim-rd=1\` flags for \`libx265\`.`,
           }),
         ),
+        singlePass: optional(option("--single-pass")),
       }),
       object("Transformation", {
         height: optional(option("--height", integer({ min: 1 }))),
@@ -204,6 +205,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     maxConsecutiveBFrames,
     cacheLocation,
     noRD6SSIM,
+    singlePass,
     vmaf,
     transferTimestamps,
     reveal,
@@ -309,8 +311,10 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     }
   }
 
-  function command(options: { pass: 1 | 2 }) {
-    const x265ParamsForPass = [`pass=${options.pass}`, ...x265Params];
+  function command(options: { pass?: 1 | 2 }) {
+    const x265ParamsForPass = options.pass
+      ? [`pass=${options.pass}`, ...x265Params]
+      : x265Params;
     const { sourceFile: _, ...serializedArgs } = args;
 
     return new PrintableShellCommand("ffmpeg", [
@@ -344,15 +348,17 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     ]);
   }
 
-  const pass1Command = command({ pass: 1 });
-  const pass2Command = command({ pass: 2 });
+  const commands = singlePass
+    ? [command({})]
+    : [command({ pass: 1 }), command({ pass: 2 })];
 
   console.log("");
   console.log(dryRun ? `Commands (dry run): ${dryRun}` : "Running commands:");
   if (dryRun) {
     console.log("");
-    pass1Command.print();
-    pass2Command.print();
+    for (const command of commands) {
+      command.print();
+    }
     console.log("");
   } else {
     /**
@@ -361,14 +367,12 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
      * - Prevents cats from messing with `ffmpeg` during encoding.
      * - Allows queueing up a command (because keystrokes will be sent to the shell) — particularly useful for `pt1`.
      * */
-    await pass1Command.print().spawn({
-      stdio: ["ignore", "inherit", "inherit"],
-      cwd: cacheDir,
-    }).success;
-    await pass2Command.print().spawn({
-      stdio: ["ignore", "inherit", "inherit"],
-      cwd: cacheDir,
-    }).success;
+    for (const command of commands) {
+      await command.print().spawn({
+        stdio: ["ignore", "inherit", "inherit"],
+        cwd: cacheDir,
+      }).success;
+    }
   }
 
   if (vmaf) {

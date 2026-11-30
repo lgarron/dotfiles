@@ -258,6 +258,9 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     x265Params.push(`rd=6`);
     x265Params.push(`ssim-rd=1`);
   }
+  if (singlePass) {
+    appendedBasenameParts.push(`single-pass`);
+  }
 
   const outputFile =
     args.outputFile ??

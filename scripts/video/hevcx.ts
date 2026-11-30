@@ -310,7 +310,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
   }
 
   function command(options: { pass: 1 | 2 }) {
-    x265Params.unshift(`pass=${options.pass}`);
+    const x265ParamsForPass = [`pass=${options.pass}`, ...x265Params];
     const { sourceFile: _, ...serializedArgs } = args;
 
     return new PrintableShellCommand("ffmpeg", [
@@ -318,7 +318,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
       ["-i", Path.cwd.resolve(sourceFile)],
       ["-c:v", "libx265"],
       // TODO: pass `-an` in first pass. https://trac.ffmpeg.org/wiki/Encode/H.265#Two-PassExample
-      ["-x265-params", x265Params.join(":")],
+      ["-x265-params", x265ParamsForPass.join(":")],
       ["-c:a", "copy"],
       ...additionalParams,
       ["-tag:v", "hvc1"],

@@ -1,3 +1,5 @@
+# @fish-lsp-disable 2003
+
 # This file contains hacks to make programs respect the XDG basedir
 # specification. The main purpose of this is to get them to stop pollluting
 # `$HOME` with dotfiles.

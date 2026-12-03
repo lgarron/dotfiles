@@ -193,7 +193,8 @@ else
     # Needs to be defined here to pre-empt the binary.
     # @fish-lsp-disable-next-line 4006
     function gg
-        # @fish-lsp-disable-next-line 4004 https://github.com/ndonfris/fish-lsp/issues/202
+        # https://github.com/ndonfris/fish-lsp/issues/202
+        # @fish-lsp-disable-next-line 4004
         if not set VCS (env DEBUG_PRINT_SHELL_COMMANDS=false repo vcs kind 2> /dev/null)
             echo "This does not appear to be a recognizable repo."
             return

@@ -28,7 +28,7 @@ if [ "$_FISH_MANUAL_RELOAD" = true ]
     abbr --erase (abbr --list)
 
     echo "🐟🔄 Reloading "(set_color --bold)"fish"(set_color normal)" files."
-    echo "↪ 🐟 "(status --current-filename)
+    echo "↪ 🐟 "(status current-filename)
 end
 
 function _load_or_fail_dotfile_import

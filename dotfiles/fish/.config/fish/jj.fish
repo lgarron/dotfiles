@@ -179,8 +179,10 @@ if [ "$CODESPACES" = true ]
     function gg
         if ! test -f $HOME/.local/state/gg/deps-installed
             echo "Installing libraries for `gg`…"
-            sudo apt update
-            sudo apt install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+            # @fish-lsp-disable-next-line 7001
+            apt update || sudo apt update
+            # @fish-lsp-disable-next-line 7001
+            apt install -y libgtk-3-dev libwebkit2gtk-4.1-dev || sudo apt install -y libgtk-3-dev libwebkit2gtk-4.1-dev
             mkdir -p $HOME/.local/state/gg
             date >$HOME/.local/state/gg/deps-installed
         end

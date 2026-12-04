@@ -10,7 +10,7 @@ class Repo < Formula
   depends_on "node"
   depends_on "bun"
   depends_on "toml2json"
-  # TODO: we need to install `cargo-bump` as well.
+  depends_on "lgarron/lgarron/thirdparty-cargo-workspaces"
 
   def install
     system "cargo", "install", *std_cargo_args()

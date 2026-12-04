@@ -1,6 +1,6 @@
 #!/usr/bin/env -S fish --no-config --
 
-argparse minimal -- $argv
+argparse minimal maximal -- $argv
 
 set --local DOTFILES_ROOT "$HOME/Code/git/github.com/lgarron/dotfiles"
 cd "$DOTFILES_ROOT" || exit 1
@@ -41,6 +41,13 @@ else
     brew install --HEAD \
         lgarron/lgarron/mak \
         lgarron/lgarron/repo
+end
+
+if set -ql _flag_maximal
+    brew trust lgarron/lgarron
+    brew bundle --file=./setup/Brewfiles/commandline-bootstrap.txt
+    brew bundle --file=./setup/Brewfiles/commandline-core.txt
+    brew bundle --file=./setup/Brewfiles/commandline-bulk.txt
 end
 
 printf '\a' && sleep 0.25 && printf '\a' # bell (since there's a bell earlier, might as well have a finish bell)

@@ -123,9 +123,9 @@ BREWFILE_TARGETS = \
 	mac-app-store-apps-core \
 	mac-apps-core \
 	mac-apps-server \
-	mac-commandline-bootstrap \
-	mac-commandline-core \
-	mac-commandline-bulk \
+	commandline-bootstrap mac-commandline-bootstrap \
+	commandline-core \
+	commandline-bulk mac-commandline-bulk \
 	mac-commandline-requiring-xcode
 
 .PHONY: $(BREWFILE_TARGETS)

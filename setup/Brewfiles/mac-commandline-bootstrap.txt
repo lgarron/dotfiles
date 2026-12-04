@@ -1,3 +1,1 @@
-brew "fish"
-brew "bun"
 brew "lgarron/lgarron/trampoline", args: ["HEAD"]

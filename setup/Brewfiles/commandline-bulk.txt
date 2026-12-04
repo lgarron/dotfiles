@@ -1,0 +1,7 @@
+brew "imagemagick"
+brew "jq"
+brew "git-lfs"
+brew "uv"
+brew "httpie"
+brew "node"
+brew "hyperfine"

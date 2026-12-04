@@ -52,7 +52,7 @@ function parseArgs() {
   return runAsync(
     object({
       detach: option("--detach", {
-        description: message`Detach the process used to toggle HiDPI instead of waiting..`,
+        description: message`Detach the process used to toggle HiDPI instead of waiting.`,
       }),
       displayName: optional(
         argument(

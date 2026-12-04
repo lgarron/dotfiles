@@ -1,6 +1,6 @@
 #!/usr/bin/env -S fish --no-config --
 
-argparse minimal maximal -- $argv
+argparse minimal maximal interactive -- $argv
 
 echo "Setting up in host: "(hostname)
 
@@ -52,10 +52,20 @@ end
 
 brew cleanup --prune=0
 
-printf '\a' && sleep 0.25 && printf '\a' # bell (since there's a bell earlier, might as well have a finish bell)
 echo ----------------------------
-echo 'Entering a `fish` shell. Press Ctrl-D to exit it, and re-enter using:'
-echo ''
-echo '    /home/linuxbrew/.linuxbrew/bin/fish'
-echo ''
-/home/linuxbrew/.linuxbrew/bin/fish --login
+if set -ql _flag_interactive
+    echo 'Entering a `fish` shell. Press Ctrl-D to exit it, and re-enter using:'
+    echo ''
+    echo '    /home/linuxbrew/.linuxbrew/bin/fish'
+    echo ''
+    printf '\a' && sleep 0.25 && printf '\a' # bell (since there's a bell earlier, might as well have a finish bell)
+    /home/linuxbrew/.linuxbrew/bin/fish --login
+else
+    echo Done
+    echo ''
+    echo 'Commit a snapshot using:'
+    echo ''
+    echo '    container commit '(hostname)' lgarron-debian:latest'
+    echo '    container image save --output ~/Downloads/lgarron-debian.'dotfiles@(git rev-parse HEAD | head -c 12)'.tar lgarron-debian:latest'
+    echo ''
+end

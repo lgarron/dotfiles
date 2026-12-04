@@ -5,21 +5,23 @@ argparse minimal maximal -- $argv
 set --local DOTFILES_ROOT "$HOME/Code/git/github.com/lgarron/dotfiles"
 cd "$DOTFILES_ROOT" || exit 1
 
+set BREW env HOMEBREW_NO_ASK=1 brew
+
 rm -f ~/.config/fish/config.fish
 if set -ql _flag_minimal
     ln -s \
         "$DOTFILES_ROOT/fish/.config/fish/config.fish" \
         "$HOME/.config/fish/config.fish"
 else
-    brew install --yes bun make
+    $BREW install --yes bun make
     env DEBIAN_FRONTEND=noninteractive make linux
 
     # `jj`
-    brew install --yes jj
+    $BREW install --yes jj
     jj --repository "$DOTFILES_ROOT" root &>/dev/null || jj git init "$DOTFILES_ROOT"
 
     # `node`
-    brew install --yes node
+    $BREW install --yes node
 
     # Rust
     export CARGO_HOME=$XDG_DATA_HOME/cargo
@@ -37,17 +39,17 @@ else
         toml2json \
         cargo-bump
 
-    brew tap lgarron/lgarron
-    brew install --HEAD \
+    $BREW tap lgarron/lgarron
+    $BREW install --HEAD \
         lgarron/lgarron/mak \
         lgarron/lgarron/repo
 end
 
 if set -ql _flag_maximal
-    brew trust lgarron/lgarron
-    env NONINTERACTIVE=1 brew bundle --file=./setup/Brewfiles/commandline-bootstrap.txt
-    env NONINTERACTIVE=1 brew bundle --file=./setup/Brewfiles/commandline-core.txt
-    env NONINTERACTIVE=1 brew bundle --file=./setup/Brewfiles/commandline-bulk.txt
+    $BREW trust lgarron/lgarron
+    $BREW bundle --file=./setup/Brewfiles/commandline-bootstrap.txt
+    $BREW bundle --file=./setup/Brewfiles/commandline-core.txt
+    $BREW bundle --file=./setup/Brewfiles/commandline-bulk.txt
 end
 
 printf '\a' && sleep 0.25 && printf '\a' # bell (since there's a bell earlier, might as well have a finish bell)

@@ -16,7 +16,7 @@ container build \
     --build-arg VARIANT=$VARIANT \
     --file 'setup/linux/debian-container/Dockerfile' || exit 1
 
-set OUTPUT_TAR ~/Downloads/$CONTAINER_TAG.dotfiles@(git rev-parse HEAD | head -c 12).tar
+set OUTPUT_TAR ~/Downloads/$CONTAINER_TAG.dotfiles@gen(jj log -r 'first_ancestors(@)' --count)=(git rev-parse HEAD | head -c 12).tar
 
 container image save --output $OUTPUT_TAR $CONTAINER_TAG:latest || exit 1
 

@@ -6,7 +6,7 @@ class FixDiskNamesMacos < Formula
   head "https://github.com/lgarron/dotfiles.git", :branch => "main"
 
   depends_on :macos
-  depends_on "oven-sh/bun/bun"
+  depends_on "bun"
 
   def install
     system "./repo-script/build-ts-scripts.ts", "system/fix-disk-names-macos"

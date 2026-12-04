@@ -5,7 +5,7 @@ class Appiconify < Formula
   homepage "https://github.com/lgarron/dotfiles"
   head "https://github.com/lgarron/dotfiles.git", :branch => "main"
 
-  depends_on "oven-sh/bun/bun"
+  depends_on "bun"
   # TODO: https://github.com/orgs/Homebrew/discussions/5788
   # depends_on "icon-composer"
 

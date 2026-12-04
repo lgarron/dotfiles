@@ -8,7 +8,7 @@ class Hevc < Formula
   depends_on "node"
   depends_on "lgarron/lgarron/reveal-macos"
   depends_on "ffmpeg"
-  depends_on "oven-sh/bun/bun" => [:build]
+  depends_on "bun" => [:build]
   # TODO: https://github.com/orgs/Homebrew/discussions/5788
   # depends_on cask: "handbrake"
 

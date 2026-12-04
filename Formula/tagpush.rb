@@ -7,7 +7,7 @@ class Tagpush < Formula
 
   depends_on "lgarron/lgarron/rmtag"
   depends_on "lgarron/lgarron/version"
-  depends_on "oven-sh/bun/bun"
+  depends_on "bun"
 
   def install
     system "./repo-script/build-ts-scripts.ts", "git/tagpush"

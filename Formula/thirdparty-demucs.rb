@@ -8,7 +8,7 @@ class ThirdpartyDemucs < Formula
   depends_on "node"
   depends_on "uv"
   depends_on "ffmpeg"
-  depends_on "oven-sh/bun/bun" => [:build]
+  depends_on "bun" => [:build]
 
   def install
     system "./repo-script/build-ts-scripts.ts", "audio/demucs"

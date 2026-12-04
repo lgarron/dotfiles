@@ -7,7 +7,7 @@ class Wavify < Formula
 
   depends_on "ffmpeg"
   depends_on "node"
-  depends_on "oven-sh/bun/bun" => [:build]
+  depends_on "bun" => [:build]
 
   def install
     system "./repo-script/build-ts-scripts.ts", "audio/wavify"

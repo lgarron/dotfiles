@@ -8,7 +8,7 @@ class Repo < Formula
   depends_on "rust" => :build
   # depends_on "rust" # TODO: `cargo` is needed at runtime, but it doesn't have to be Homebrew's `cargo`.
   depends_on "node"
-  depends_on "oven-sh/bun/bun"
+  depends_on "bun"
   depends_on "toml2json"
   # TODO: we need to install `cargo-bump` as well.
 

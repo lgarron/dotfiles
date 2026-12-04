@@ -5,7 +5,7 @@ class Lstow < Formula
   homepage "https://github.com/lgarron/dotfiles"
   head "https://github.com/lgarron/dotfiles.git", :branch => "main"
 
-  depends_on "oven-sh/bun/bun"
+  depends_on "bun"
 
   def install
     # TODO: install properly from `npm` instead?

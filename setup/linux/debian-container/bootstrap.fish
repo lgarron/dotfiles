@@ -2,6 +2,8 @@
 
 argparse minimal maximal -- $argv
 
+echo "Setting up in host: "(hostname)
+
 set --local DOTFILES_ROOT "$HOME/Code/git/github.com/lgarron/dotfiles"
 cd "$DOTFILES_ROOT" || exit 1
 

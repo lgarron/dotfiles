@@ -41,11 +41,10 @@ else
         --no-modify-path
 
     $BREW tap lgarron/lgarron
+    $BREW trust lgarron/lgarron
     $BREW install --HEAD \
         lgarron/lgarron/mak \
         lgarron/lgarron/repo
-
-    $BREW trust lgarron/lgarron
     $BREW bundle --file=./setup/Brewfiles/commandline-bootstrap.txt
     $BREW bundle --file=./setup/Brewfiles/commandline-core.txt
     $BREW bundle --file=./setup/Brewfiles/commandline-bulk.txt

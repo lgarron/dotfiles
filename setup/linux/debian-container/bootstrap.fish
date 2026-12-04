@@ -10,11 +10,14 @@ cd "$DOTFILES_ROOT" || exit 1
 # `brew install` supports `--yes`/`--no-ask`, but `brew bundle` doesn't.
 set BREW env HOMEBREW_NO_ASK=1 brew
 
+set -l CONTAINER_NAME lgarron-debian
+
 rm -f ~/.config/fish/config.fish
 if set -ql _flag_minimal
     ln -s \
         "$DOTFILES_ROOT/fish/.config/fish/config.fish" \
         "$HOME/.config/fish/config.fish"
+    set CONTAINER_NAME $CONTAINER_NAME"-minimal"
 else
     $BREW install --yes bun make
     env DEBIAN_FRONTEND=noninteractive make linux
@@ -63,7 +66,7 @@ else
     echo ''
     echo 'Commit a snapshot using:'
     echo ''
-    echo '    container commit '(hostname)' lgarron-debian:latest'
-    echo '    container image save --output ~/Downloads/lgarron-debian.'dotfiles@(git rev-parse HEAD | head -c 12)'.tar lgarron-debian:latest'
+    echo " container commit "(hostname)" $CONTAINER_NAME:latest"
+    echo " container image save --output ~/Downloads/$CONTAINER_NAME."dotfiles@(git rev-parse HEAD | head -c 12)".tar $CONTAINER_NAME:latest"
     echo ''
 end

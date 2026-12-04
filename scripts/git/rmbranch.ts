@@ -4,6 +4,7 @@ import assert from "node:assert";
 import { styleText } from "node:util";
 import {
   argument,
+  constant,
   merge,
   message,
   multiple,
@@ -21,18 +22,21 @@ import { byOption } from "../lib/optique.ts";
 function parseArgs() {
   return run(
     merge(
-      object({
-        remote: withDefault(option("--remote", gitRemote()), "origin"),
-        // TODO: exclusive with `--remote`?
-        localOnly: optional(option("--local-only")),
-      }),
       // TODO: handle interleaved local and remote branches.
       or(
         object({
-          branches: multiple(argument(gitRemoteBranch("origin")), { min: 1 }),
+          refLocation: constant("local"),
+          localOnly: optional(
+            option("--local-only", {
+              description: message`Only delete the local ref of the branch.`,
+            }),
+          ),
+          branches: multiple(argument(gitBranch()), { min: 1 }),
         }),
         object({
-          branches: multiple(argument(gitBranch()), { min: 1 }),
+          refLocation: constant("remote"),
+          remote: withDefault(option("--remote", gitRemote()), "origin"),
+          branches: multiple(argument(gitRemoteBranch("origin")), { min: 1 }),
         }),
       ),
     ),
@@ -66,15 +70,16 @@ export async function removeBranch(
   args: Awaited<ReturnType<typeof parseArgs>>,
 ): Promise<void> {
   // Queries the remote for up-to-date info
-  const remoteHeads = args.localOnly
-    ? {}
-    : await collectBranchInfo(
-        new PrintableShellCommand(
-          "git",
-          // TODO: is there porcelain for this?
-          ["ls-remote", "--heads", args.remote],
-        ),
-      );
+  const remoteHeads =
+    args.refLocation === "local"
+      ? {}
+      : await collectBranchInfo(
+          new PrintableShellCommand(
+            "git",
+            // TODO: is there porcelain for this?
+            ["ls-remote", "--heads", args.remote],
+          ),
+        );
   const localHeads = await collectBranchInfo(
     new PrintableShellCommand("git", ["show-ref", "--heads"]),
   );
@@ -106,7 +111,7 @@ export async function removeBranch(
       ...localBranchesToRemove,
     ]).shellOut({ print: { skipLineWrapBeforeFirstArg: true } });
   }
-  if (!args.localOnly && remoteBranchesToRemove.length > 0) {
+  if (args.refLocation === "remote" && remoteBranchesToRemove.length > 0) {
     await new PrintableShellCommand("git", [
       "push",
       args.remote,

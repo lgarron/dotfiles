@@ -57,7 +57,7 @@ function fish_prompt --description 'Write out the prompt'
     if not string match -e "$FISH_JJ_PROMPT" "" >/dev/null
         set -l PREFIX (set_color $_FISH_PROMPT_LCARS_HEADER_COLOR)"├─ (jj) "(set_color normal)$FISH_JJ_PROMPT" "
         echo -n $PREFIX
-        if [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
+        if not command -v tput &>/dev/null || [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
             echo ""
         end
     end
@@ -66,7 +66,7 @@ function fish_prompt --description 'Write out the prompt'
     if not string match -e "$FISH_GIT_PROMPT" "" >/dev/null
         set -l PREFIX (set_color $_FISH_PROMPT_LCARS_HEADER_COLOR)"├─ (git) "(set_color normal)$FISH_GIT_PROMPT" "
         echo -n $PREFIX
-        if [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
+        if not command -v tput &>/dev/null || [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
             echo ""
         end
     end
@@ -76,7 +76,7 @@ function fish_prompt --description 'Write out the prompt'
     end
 
     set_color $_FISH_PROMPT_LCARS_HEADER_COLOR
-    if [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
+    if not command -v tput &>/dev/null || [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
         echo -n "├─ "
         set suffix "
 " (set_color $_FISH_PROMPT_LCARS_HEADER_COLOR) "│"
@@ -98,7 +98,7 @@ end
 # TODO: remove this `@fish-lsp-disable` after false positives are reduced (https://github.com/ndonfris/fish-lsp/issues/80).
 # @fish-lsp-disable-next-line 
 function _fish_prompt_preexec_blank_line --on-event fish_preexec
-    if [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
+    if not command -v tput &>/dev/null || [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
         echo (set_color $_FISH_PROMPT_LCARS_HEADER_COLOR)"┴"(set_color normal)
     end
     set -g _FISH_PROMPT_FIRST_COMMAND_HAS_RUN true
@@ -120,7 +120,7 @@ function _fish_prompt_postexec_lcars --on-event fish_postexec
 
     if _fish_is_true "$_FISH_PROMPT_FIRST_COMMAND_HAS_RUN"
         set_color $_FISH_PROMPT_LCARS_TRAILER_COLOR
-        if [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
+        if not command -v tput &>/dev/null || [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
             echo "┬"
         end
 
@@ -166,7 +166,7 @@ function _fish_prompt_postexec_lcars --on-event fish_postexec
                 "─"
         end
 
-        if [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
+        if not command -v tput &>/dev/null || [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
             echo ""
         end
     end
@@ -198,7 +198,7 @@ function _fish_cancel_lcars --on-event fish_cancel
         "╰─── ⌃C (command input cleared) " \
         (set_color $_FISH_PROMPT_LCARS_HEADER_COLOR) \
         "─"
-    if [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
+    if not command -v tput &>/dev/null || [ (tput lines) -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
         echo ""
     end
 end

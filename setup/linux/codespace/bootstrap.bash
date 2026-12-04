@@ -12,4 +12,4 @@ chmod +x "${HOME}/.local/share/binaries/linux-x64/"*
 export PATH="$PATH:${HOME}/.local/share/binaries/linux-x64"
 
 # We have enough now to launch into `fish`.
-./setup/linux/bootstrap.fish
+./setup/linux/codespace/bootstrap.fish

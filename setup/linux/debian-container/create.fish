@@ -12,6 +12,7 @@ end
 container system start --disable-kernel-install || exit 1
 container build \
     --tag $CONTAINER_TAG \
+    --build-arg DOTFILES_REF=(git rev-parse HEAD) \
     --build-arg VARIANT=$VARIANT \
     --file 'setup/linux/debian-container/Dockerfile' || exit 1
 

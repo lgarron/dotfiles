@@ -15,36 +15,13 @@ import {
   getAllDevices,
   getByName,
   getMain,
+  ResolutionInfo,
   type VirtualScreen,
 } from "betterdisplaycli";
 import { withSuggestions } from "optique-helpers";
 import { PrintableShellCommand } from "printable-shell-command";
 import { byOption } from "../lib/optique.ts";
 import { STUDIO_DISPLAY_XDR } from "./common/index.ts";
-
-// BetterDisplay can't directly perform some changes, so we hardcode indices
-// from BetterDisplay:
-// https://github.com/waydabber/BetterDisplay/discussions/4920
-async function getStudioDisplayXDRModeIndex() {
-  // We already have to hack around this based on the computer, so 🤷
-  const areWeOnPythagoras = (
-    await new PrintableShellCommand("hostname", []).text({
-      trimTrailingNewlines: "single-required",
-    })
-  )
-    .toLowerCase()
-    .startsWith("pythagoras");
-  if (areWeOnPythagoras) {
-    return {
-      LoDPI_2560x1440_120Hz: 112,
-      HiDPI_2560x1440_120Hz: 111,
-    };
-  }
-  return {
-    LoDPI_2560x1440_120Hz: 83,
-    HiDPI_2560x1440_60Hz: 84,
-  };
-}
 
 let allDevicesCachedPromise: Promise<(Display | VirtualScreen)[]> | undefined;
 function allDevicesListCached() {
@@ -87,28 +64,55 @@ function parseArgs() {
   );
 }
 
-async function toggleStudioDisplayXDR(display: Display | VirtualScreen) {
+async function getHostname() {
+  return (
+    await new PrintableShellCommand("hostname", []).text({
+      trimTrailingNewlines: "single-required",
+    })
+  ).toLowerCase();
+}
+
+async function toggleStudioDisplayXDRPreM2(display: Display | VirtualScreen) {
   console.log(
     "Invoking hardcoded logic for " +
       styleText("blue", STUDIO_DISPLAY_XDR) +
-      ". Only 2560x1440 will be used for the resolution.",
+      ".",
   );
-  const [currentHiDPI, displayModeIndices] = await Promise.all([
-    display.boolean.get("hiDPI"),
-    await getStudioDisplayXDRModeIndex(),
-  ]);
+  const currentHiDPI = await display.boolean.get("hiDPI");
+
   if (currentHiDPI) {
-    await new PrintableShellCommand("betterdisplaycli", [
-      "set",
-      `--name=${STUDIO_DISPLAY_XDR}`,
-      `--displayModeNumber=${displayModeIndices.LoDPI_2560x1440_120Hz}`,
-    ]).shellOut();
+    await display.resolution.set(
+      new ResolutionInfo({
+        width: 2560,
+        height: 1440,
+        pixelRatio: 1,
+        refreshRate: 120,
+      }),
+    );
   } else {
-    await new PrintableShellCommand("betterdisplaycli", [
-      "set",
-      `--name=${STUDIO_DISPLAY_XDR}`,
-      `--displayModeNumber=${displayModeIndices.HiDPI_2560x1440_120Hz ?? displayModeIndices.HiDPI_2560x1440_60Hz}`,
-    ]).shellOut();
+    await display.resolution.set(
+      new ResolutionInfo({
+        width: 2560,
+        height: 1440,
+        pixelRatio: 2,
+        refreshRate: 60,
+      }),
+    );
+  }
+}
+
+async function checkRefreshRate(
+  display: Display | VirtualScreen,
+  hostname: string,
+) {
+  if (hostname.startsWith("pythagoras")) {
+    const refreshRate = await display.int.get("refreshRate");
+    if (refreshRate !== 120) {
+      await new PrintableShellCommand("terminal-notifier", [
+        ["-title", "Unexpected refresh rate"],
+        ["-message", `Refresh rate should be 120, but it's: ${refreshRate}`],
+      ]).shellOut();
+    }
   }
 }
 
@@ -117,13 +121,19 @@ export async function toggleRetina({
   detach,
 }: Awaited<ReturnType<typeof parseArgs>>) {
   const display = displayName ? await getByName(displayName) : await getMain();
-  if (display.info.name === STUDIO_DISPLAY_XDR) {
-    await toggleStudioDisplayXDR(display);
+  const hostname = await getHostname();
+  if (
+    display.info.name === STUDIO_DISPLAY_XDR &&
+    hostname.startsWith("germain")
+  ) {
+    await toggleStudioDisplayXDRPreM2(display);
     return;
   }
 
   // TODO: notify on failure when detached?
   await display.boolean.toggle("hiDPI", { detach });
+
+  await checkRefreshRate(display, hostname);
 }
 
 if (import.meta.main) {

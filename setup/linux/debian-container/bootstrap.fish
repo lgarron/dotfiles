@@ -1,0 +1,52 @@
+#!/usr/bin/env -S fish --no-config --
+
+argparse minimal -- $argv
+
+set --local DOTFILES_ROOT "$HOME/Code/git/github.com/lgarron/dotfiles"
+cd "$DOTFILES_ROOT" || exit 1
+
+rm -f ~/.config/fish/config.fish
+if set -ql _flag_minimal
+    ln -s \
+        "$DOTFILES_ROOT/fish/.config/fish/config.fish" \
+        "$HOME/.config/fish/config.fish"
+else
+    brew install --yes bun make
+    env DEBIAN_FRONTEND=noninteractive make linux
+
+    # `jj`
+    brew install --yes jj
+    jj --repository "$DOTFILES_ROOT" root &>/dev/null || jj git init "$DOTFILES_ROOT"
+
+    # `node`
+    brew install --yes node
+
+    # Rust
+    export CARGO_HOME=$XDG_DATA_HOME/cargo
+    export RUSTUP_HOME=$XDG_DATA_HOME/rustup
+    # @fish-lsp-disable-next-line 7001
+    apt install --yes build-essential
+    curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- \
+        --yes \
+        --default-toolchain stable \
+        --profile minimal \
+        --no-modify-path
+    # This is slow:
+    /root/.local/share/cargo/bin/cargo install \
+        --locked \
+        toml2json \
+        cargo-bump
+
+    brew tap lgarron/lgarron
+    brew install --HEAD \
+        lgarron/lgarron/mak \
+        lgarron/lgarron/repo
+end
+
+printf '\a' && sleep 0.25 && printf '\a' # bell (since there's a bell earlier, might as well have a finish bell)
+echo ----------------------------
+echo 'Entering a `fish` shell. Press Ctrl-D to exit it, and re-enter using:'
+echo ''
+echo '    /home/linuxbrew/.linuxbrew/bin/fish'
+echo ''
+/home/linuxbrew/.linuxbrew/bin/fish --login

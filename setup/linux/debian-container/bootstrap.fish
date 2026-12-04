@@ -1,6 +1,6 @@
 #!/usr/bin/env -S fish --no-config --
 
-argparse minimal maximal interactive -- $argv
+argparse minimal interactive -- $argv
 
 echo "Setting up in host: "(hostname)
 
@@ -41,9 +41,7 @@ else
     $BREW install --HEAD \
         lgarron/lgarron/mak \
         lgarron/lgarron/repo
-end
 
-if set -ql _flag_maximal
     $BREW trust lgarron/lgarron
     $BREW bundle --file=./setup/Brewfiles/commandline-bootstrap.txt
     $BREW bundle --file=./setup/Brewfiles/commandline-core.txt

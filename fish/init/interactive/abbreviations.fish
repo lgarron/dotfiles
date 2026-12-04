@@ -122,7 +122,7 @@ abbr -a ws "brew search"
 abbr_subcommand brew i install
 abbr_subcommand brew in info
 abbr_subcommand_arg brew h --HEAD install
-abbr_subcommand_arg brew y --yes install
+abbr_subcommand_arg brew y --yes install reinstall
 abbr_subcommand brew r reinstall
 abbr_subcommand brew u "# try: `w un` (brew uninstall) or `w up` (brew upgrade)"
 abbr_subcommand brew un uninstall

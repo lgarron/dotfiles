@@ -2,6 +2,9 @@
 
 # TODO: make the entire script idempotent?
 
+set --local DOTFILES_ROOT "$HOME/Code/git/github.com/lgarron/dotfiles"
+cd "$DOTFILES_ROOT" || exit 1
+
 echo "$HOME/.local/share/binaries/linux-x64/fish" >~/.bashrc
 
 make setup

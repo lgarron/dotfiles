@@ -36,10 +36,6 @@ else
         --default-toolchain stable \
         --profile minimal \
         --no-modify-path
-    # This is slow:
-    /root/.local/share/cargo/bin/cargo install \
-        --locked \
-        cargo-bump
 
     $BREW tap lgarron/lgarron
     $BREW install --HEAD \

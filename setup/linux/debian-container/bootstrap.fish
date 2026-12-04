@@ -40,7 +40,6 @@ else
         --profile minimal \
         --no-modify-path
 
-    $BREW tap lgarron/lgarron
     $BREW trust lgarron/lgarron
     $BREW install --HEAD \
         lgarron/lgarron/mak \

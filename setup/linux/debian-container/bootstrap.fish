@@ -50,6 +50,8 @@ if set -ql _flag_maximal
     $BREW bundle --file=./setup/Brewfiles/commandline-bulk.txt
 end
 
+brew cleanup --prune=0
+
 printf '\a' && sleep 0.25 && printf '\a' # bell (since there's a bell earlier, might as well have a finish bell)
 echo ----------------------------
 echo 'Entering a `fish` shell. Press Ctrl-D to exit it, and re-enter using:'

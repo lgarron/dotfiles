@@ -1,6 +1,6 @@
 #!/usr/bin/env -S fish --no-config --
 
-argparse minimal interactive -- $argv
+argparse default minimal interactive -- $argv
 
 echo "Setting up in host: "(hostname)
 
@@ -52,6 +52,8 @@ end
 
 brew cleanup --prune=0
 
+env _FISH_MANUAL_RELOAD=true fish ~/Code/git/github.com/lgarron/dotfiles/fish/init/universal/path.fish
+
 echo ----------------------------
 if set -ql _flag_interactive
     echo 'Entering a `fish` shell. Press Ctrl-D to exit it, and re-enter using:'
@@ -60,12 +62,4 @@ if set -ql _flag_interactive
     echo ''
     printf '\a' && sleep 0.25 && printf '\a' # bell (since there's a bell earlier, might as well have a finish bell)
     /home/linuxbrew/.linuxbrew/bin/fish --login
-else
-    echo Done
-    echo ''
-    echo 'Commit a snapshot using:'
-    echo ''
-    echo " container commit "(hostname)" $CONTAINER_NAME:latest"
-    echo " container image save --output ~/Downloads/$CONTAINER_NAME."dotfiles@(git rev-parse HEAD | head -c 12)".tar $CONTAINER_NAME:latest"
-    echo ''
 end

@@ -52,6 +52,10 @@ end
 
 brew cleanup --prune=0
 
+# Try to reset `exported/HandBrake/HandBrake config parent folder`. Doesn't work across container runs.
+# git reset --hard HEAD
+git switch --force-create main
+
 env _FISH_MANUAL_RELOAD=true fish ~/Code/git/github.com/lgarron/dotfiles/fish/init/universal/path.fish
 
 echo ----------------------------

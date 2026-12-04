@@ -55,6 +55,15 @@ cd ~/Code/git/github.com/lgarron/dotfiles
 make linux-setup
 ```
 
+## Portable, minimal `fish` setup.
+
+Requires `git` and `fish` to be installed:
+
+```shell
+git clone --depth 1 https://github.com/lgarron/dotfiles ~/Code/git/github.com/lgarron/dotfiles
+fish --login --init-command "source ~/Code/git/github.com/lgarron/dotfiles/fish/config.fish"
+```
+
 ## Languages, ecosystems, and runtimes
 
 - `fish`

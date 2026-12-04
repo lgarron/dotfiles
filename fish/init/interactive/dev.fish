@@ -304,14 +304,12 @@ end
 
 # Containers
 
-abbr -a deb "container run \\
+abbr -a deb "container system start && container run \\
     --interactive --tty \\
-    --cpus 4 \\
-    --memory 8G \\
+    --cpus 4 --memory 8G \\
     lgarron-debian:latest"
 
-abbr -a debmin "container run \\
+abbr -a debmin "container system start && container run \\
     --interactive --tty \\
-    --cpus 4 \\
-    --memory 8G \\
+    --cpus 4 --memory 8G \\
     lgarron-debian-minimal:latest"

@@ -36,7 +36,6 @@ else
     # This is slow:
     /root/.local/share/cargo/bin/cargo install \
         --locked \
-        toml2json \
         cargo-bump
 
     $BREW tap lgarron/lgarron

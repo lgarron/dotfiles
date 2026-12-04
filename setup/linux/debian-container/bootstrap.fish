@@ -45,9 +45,9 @@ end
 
 if set -ql _flag_maximal
     brew trust lgarron/lgarron
-    brew bundle --file=./setup/Brewfiles/commandline-bootstrap.txt
-    brew bundle --file=./setup/Brewfiles/commandline-core.txt
-    brew bundle --file=./setup/Brewfiles/commandline-bulk.txt
+    env NONINTERACTIVE=1 brew bundle --file=./setup/Brewfiles/commandline-bootstrap.txt
+    env NONINTERACTIVE=1 brew bundle --file=./setup/Brewfiles/commandline-core.txt
+    env NONINTERACTIVE=1 brew bundle --file=./setup/Brewfiles/commandline-bulk.txt
 end
 
 printf '\a' && sleep 0.25 && printf '\a' # bell (since there's a bell earlier, might as well have a finish bell)

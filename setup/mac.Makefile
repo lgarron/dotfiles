@@ -5,6 +5,9 @@ MAC_ADD_SHORTCUT = ./setup/scripts/mac-add-shortcut.fish
 MAC_SYSTEM_DEFAULTS = ./setup/scripts/mac-system-defaults.fish
 MAC_APP_DEFAULTS = ./setup/scripts/mac-app-defaults.fish
 
+# `brew install` supports `--yes`/`--no-ask`, but `brew bundle` doesn't.
+BREW = env HOMEBREW_NO_ASK=1 brew
+
 # Main Installations
 
 .PHONY: mac-setup
@@ -42,7 +45,7 @@ mac-setup-bulk: \
 
 .PHONY: mac-setup-maestral
 mac-setup-maestral:
-	brew install --cask maestral
+	${BREW} install --cask maestral
 
 # TODO: Use installation path instead of .PHONY?
 .PHONY: mac-homebrew
@@ -76,7 +79,7 @@ mac-keyboard-shortcuts:
 
 .PHONY: mac-file-defaults
 mac-file-defaults:
-	which duti || brew install duti
+	which duti || ${BREW} install duti
 
 	# File formats
 	# Note: this now shows a lot of prompts.
@@ -130,7 +133,7 @@ BREWFILE_TARGETS = \
 
 .PHONY: $(BREWFILE_TARGETS)
 $(BREWFILE_TARGETS):
-	brew bundle --file=${BREWFILE_FOLDER}/$@.txt
+	${BREW} bundle --file=${BREWFILE_FOLDER}/$@.txt
 
 BREWFILE_APPS_TARGETS = \
 	mac-app-store-apps-bulk \
@@ -138,7 +141,7 @@ BREWFILE_APPS_TARGETS = \
 
 .PHONY: $(BREWFILE_APPS_TARGETS)
 $(BREWFILE_APPS_TARGETS):
-	brew bundle --file=${BREWFILE_FOLDER}/$@.txt
+	${BREW} bundle --file=${BREWFILE_FOLDER}/$@.txt
 	make mac-app-defaults # Easiest way to ensure these get written.
 	qlmanage -r
 	pkill quicklook
@@ -164,12 +167,12 @@ mac-setup-homebrew-lgarron-lgarron-reinstall: setup-npm-packages
 
 .PHONY: mac-setup-homebrew-trust
 mac-setup-homebrew-trust:
-	brew trust --formula oven-sh/bun/bun
-	brew trust --formula jurplel/tap/instant-space-switcher
+	${BREW} trust --formula oven-sh/bun/bun
+	${BREW} trust --formula jurplel/tap/instant-space-switcher
 
 .PHONY: mac-setup-touch-id-sudo-config
 mac-setup-touch-id-sudo-config:
-	brew install --HEAD lgarron/lgarron/touch-id-sudo-config
+	${BREW} install --HEAD lgarron/lgarron/touch-id-sudo-config
 	touch-id-sudo-config enable
 
 # Dock

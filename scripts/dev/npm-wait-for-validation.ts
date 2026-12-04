@@ -51,7 +51,7 @@ export async function executeScript(
   const packageJSONPath =
     args.packagePath?.join("./package.json") ?? new Path("./package.json");
 
-  if (!packageJSONPath.exists()) {
+  if (!(await packageJSONPath.exists())) {
     console.error(
       `Skipping wait for validation because \`package.json\` is not present and \`${SKIP_IF_NOT_PACKAGE}\` was passed.`,
     );

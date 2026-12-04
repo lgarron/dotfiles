@@ -198,7 +198,7 @@ function _fish_cancel_lcars --on-event fish_cancel
         "╰─── ⌃C (command input cleared) " \
         (set_color $_FISH_PROMPT_LCARS_HEADER_COLOR) \
         "─"
-    if [ "$LINES" -gt $_FISH_PROMPT_COMPACT_MODE_MAX_ROWS ]
-        echo ""
-    end
+    echo ""
+    echo ""
+    set_color $_FISH_PROMPT_LCARS_HEADER_COLOR
 end

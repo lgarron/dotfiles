@@ -12,7 +12,9 @@ function _fish_postexec_refresh_gg_if_needed
             pgrep "^gg\$" &>/dev/null && /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/app-tools/gg-refresh.applescript
             echo "🔄 Refreshed `gg`."
         else
-            echo "⚠️ Could not refresh `gg`."
+            if [ (uname) = Darwin ]
+                echo "⚠️ Could not refresh `gg`."
+            end
         end
     end
 end

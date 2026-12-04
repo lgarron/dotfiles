@@ -63,7 +63,7 @@ make linux-setup
 
 In addition:
 
-- `bash` is needed for two bootstrapping scripts (one for macOS and one for Linux).
+- `bash` is needed for bootstrapping scripts on macOS and Linux (in order to install `fish` in an automated way).
 - Ruby is needed for Homebrew formulas.
 - Swift is used for macOS scripts where it is difficult to implement an alternative correctly and safely.
 

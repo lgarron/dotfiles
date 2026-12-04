@@ -5,6 +5,7 @@ argparse minimal maximal -- $argv
 set --local DOTFILES_ROOT "$HOME/Code/git/github.com/lgarron/dotfiles"
 cd "$DOTFILES_ROOT" || exit 1
 
+# `brew install` supports `--yes`/`--no-ask`, but `brew bundle` doesn't.
 set BREW env HOMEBREW_NO_ASK=1 brew
 
 rm -f ~/.config/fish/config.fish

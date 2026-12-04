@@ -230,7 +230,8 @@ test-scripts-non-ts: setup-npm-packages
 
 .PHONY: test-scripts-node
 test-scripts-node:
-	time node -- './scripts/video/hevcx.ts' --help
+	time node -- './scripts/video/hevcx.ts' --help || \
+		node -- './scripts/video/hevcx.ts' --help
 
 .PHONY: lint
 lint: lint-ts-biome lint-ts-tsc check-for-duplicate-dependencies

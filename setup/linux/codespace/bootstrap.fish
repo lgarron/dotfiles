@@ -2,7 +2,7 @@
 
 # TODO: make the entire script idempotent?
 
-set --local DOTFILES_ROOT "$HOME/Code/git/github.com/lgarron/dotfiles"
+set --local DOTFILES_ROOT (dirname (dirname (dirname (dirname (status current-filename)))))
 cd "$DOTFILES_ROOT" || exit 1
 
 echo "$HOME/.local/share/binaries/linux-x64/fish" >~/.bashrc
@@ -11,9 +11,7 @@ make setup
 
 if set -q CODESPACES
     rm -rf \
-        "$HOME/.config/fish/config.fish" \
-        "$HOME/.config/fish/functions" \
-        "$HOME/.local/share/fish"
+        "$HOME/.config/fish/config.fish"
 end
 
 make linux

@@ -16,7 +16,7 @@ end
 
 make linux
 
-sudo add-shell "$HOME/.local/share/binaries/linux-x64/fish"
-sudo chsh (id -un) --shell "$HOME/.local/share/binaries/linux-x64/fish"
+sudo add-shell "$HOME/.local/share/binaries/linux-x64/fish" || exit 1
+sudo chsh (id -un) --shell "$HOME/.local/share/binaries/linux-x64/fish" || exit 1
 
-"$HOME/.local/share/binaries/linux-x64/fish" --command 'history append "jj git init --colocate ."'
+"$HOME/.local/share/binaries/linux-x64/fish" --command 'history append "jj git init --colocate ."' || exit 1

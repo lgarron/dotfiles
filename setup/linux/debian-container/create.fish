@@ -2,11 +2,11 @@
 
 argparse minimal interactive -- $argv || exit 1
 
-set --local VARIANT "--default"
+set --local VARIANT --default
 set --local CONTAINER_TAG lgarron-debian
 if set -ql _flag_minimal
     set CONTAINER_TAG $CONTAINER_TAG"-minimal"
-    set VARIANT "--minimal"
+    set VARIANT --minimal
 end
 
 container system start --disable-kernel-install || exit 1
@@ -14,7 +14,7 @@ container build \
     --tag $CONTAINER_TAG \
     --build-arg DOTFILES_REF=(git rev-parse HEAD) \
     --build-arg VARIANT=$VARIANT \
-    --file 'setup/linux/debian-container/Dockerfile' || exit 1
+    --file setup/linux/debian-container/Dockerfile || exit 1
 
 set OUTPUT_TAR ~/Downloads/$CONTAINER_TAG.dotfiles@gen(jj log -r 'first_ancestors(@)' --count)=(git rev-parse HEAD | head -c 12).tar
 

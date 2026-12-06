@@ -11,6 +11,10 @@ end
 set fish_complete_path $HOME/Code/git/github.com/lgarron/dotfiles/fish/completions/ $fish_complete_path
 set fish_function_path $HOME/Code/git/github.com/lgarron/dotfiles/fish/functions/ $fish_function_path
 
+echo "FYI: \$_FISH_MANUAL_RELOAD $_FISH_MANUAL_RELOAD"
+echo "FYI: \$_FISH_USER_PATHS_HAS_BEEN_SET_UP $_FISH_USER_PATHS_HAS_BEEN_SET_UP"
+echo "FYI: \$_FISH_TRAMPOLINE $_FISH_TRAMPOLINE"
+
 # Path
 
 source $HOME/Code/git/github.com/lgarron/dotfiles/fish/init/universal/path.fish
@@ -69,4 +73,5 @@ set -g fish_color_command blue --bold
 # Cleanup
 
 # From now on, reloads of this file are considered "manual".
+echo "Setting _FISH_MANUAL_RELOAD"
 set _FISH_MANUAL_RELOAD true

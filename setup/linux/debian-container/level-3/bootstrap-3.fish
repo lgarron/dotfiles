@@ -30,9 +30,6 @@ else
     $BREW install --yes node
 
     $BREW trust lgarron/lgarron || exit 1
-    $BREW install --HEAD \
-        lgarron/lgarron/mak \
-        lgarron/lgarron/repo || exit 1
     $BREW bundle --file=./setup/Brewfiles/commandline-bootstrap.txt || exit 1
     $BREW bundle --file=./setup/Brewfiles/commandline-core.txt || exit 1
     $BREW bundle --file=./setup/Brewfiles/commandline-bulk.txt || exit 1

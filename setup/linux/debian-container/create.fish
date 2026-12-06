@@ -1,6 +1,6 @@
 #!/usr/bin/env -S fish --no-config --
 
-argparse minimal interactive -- $argv || exit 1
+argparse minimal interactive no-cache -- $argv || exit 1
 
 set --local VARIANT --default
 set --local CONTAINER_TAG lgarron-debian
@@ -11,6 +11,7 @@ end
 
 container system start --disable-kernel-install || exit 1
 container build \
+    $_flag_no_cache \
     --debug --progress plain \
     --tag $CONTAINER_TAG \
     --build-arg DOTFILES_REF=(git rev-parse HEAD) \

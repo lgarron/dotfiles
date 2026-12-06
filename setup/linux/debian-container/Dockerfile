@@ -13,11 +13,10 @@ RUN git clone https://github.com/lgarron/dotfiles ~/Code/git/github.com/lgarron/
 # Do the heavy lifting in the more cacheable part, under the assumption that these scripts don't change much.
 RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap1-curl.bash
 RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap2-homebrew.bash
-
-RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $DOTFILES_REF
-ARG DOTFILES_REF="main"
 RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap3-fish.bash
 
+ARG DOTFILES_REF="main"
+RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $DOTFILES_REF
 ARG VARIANT="--default"
 RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap4.fish $VARIANT
 

@@ -11,6 +11,7 @@ end
 
 container system start --disable-kernel-install || exit 1
 container build \
+    --debug \
     --tag $CONTAINER_TAG \
     --build-arg DOTFILES_REF=(git rev-parse HEAD) \
     --build-arg VARIANT=$VARIANT \

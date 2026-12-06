@@ -80,6 +80,18 @@ function fish_greeting
             "│ ╭╮ ││ ⊂⊃ ││ ──┬╯│ ⊂⊃ ││  \/  ││ ╰╯ ││ ╭╮ ││  ──┤╰─╮ ╭─╯" \
             "│ ╰╯ ││ \ \╯│ ──┴╮│ ╭╮ ││ │\/│ ││ ╭╮ ││ ╰╯ │├──  │  │ │  " \
             "╰───╯ ╰─╯╰─╯╰────╯╰─╯╰─╯╰─╯  ╰─╯╰─╯╰─╯╰────╯╰────╯  ╰─╯  "
+    else if [ (cat $HOME/.config/fish/greeting_type) = container ]
+        set -g _FISH_PROMPT_LCARS_HEADER_COLOR FF88DD
+        set -g _FISH_PROMPT_LCARS_TRAILER_COLOR FF88DD
+        set_color FF88DD
+        echo -n -e "\r" # Clear any pending typed text (it will still be passed to the next prompt).
+        _fish_greeting_echo \
+            "╭────╮╭────╮╭──╮╭─╮╭─────╮╭────╮╭───╮╭──╮╭─╮╭────╮╭────╮" \
+            "│ ╭──╯│ ╭╮ ││  ╰╮ │╰─╮ ╭─╯│ ⊂⊃ │╰╮ ╭╯│  ╰╮ ││ ──┬╯│ ⊂⊃ │" \
+            "│ ╰──╮│ ╰╯ ││ ╰╮  │  │ │  │ ╭╮ │╭╯ ╰╮│ ╰╮  ││ ──┴╮│ ╷ \╯" \
+            "╰────╯╰────╯╰─╯╰──╯  ╰─╯  ╰─╯╰─╯╰───╯╰─╯╰──╯╰────╯╰─╯╰─╯"
+        printf "CPUs: %d cores\n" (nproc --all)
+        printf "Memory: %sGB\n" (math (awk '/MemTotal/ {print $2}' /proc/meminfo) / 1000000)
     else
         set -g _FISH_PROMPT_LCARS_HEADER_COLOR D0B699
         set -g _FISH_PROMPT_LCARS_TRAILER_COLOR D0B699

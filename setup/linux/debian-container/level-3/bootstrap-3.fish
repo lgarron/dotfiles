@@ -49,6 +49,8 @@ if not set -ql _flag_minimal
     git gc --prune=now
 end
 
+echo -n container >$HOME/.config/fish/greeting_type
+
 env _FISH_MANUAL_RELOAD=true fish ~/Code/git/github.com/lgarron/dotfiles/fish/init/universal/path.fish
 
 rm -f -- $HOME/.bashrc $HOME/.profile

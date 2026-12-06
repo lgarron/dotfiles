@@ -12,11 +12,13 @@ set BREW env HOMEBREW_NO_ASK=1 brew
 
 set -l CONTAINER_NAME lgarron-debian
 
-rm -f ~/.config/fish/config.fish
+set FISH_CONFIG_DEFAULT_LOCATION "$HOME/.config/fish/config.fish"
+
+rm -f $FISH_CONFIG_DEFAULT_LOCATION
 if set -ql _flag_minimal
     ln -s \
-        "$DOTFILES_ROOT/fish/.config/fish/config.fish" \
-        "$HOME/.config/fish/config.fish"
+        "$DOTFILES_ROOT/fish/config.fish" \
+        $FISH_CONFIG_DEFAULT_LOCATION
     set CONTAINER_NAME $CONTAINER_NAME"-minimal"
 else
     $BREW install --yes bun make

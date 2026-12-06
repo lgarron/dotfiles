@@ -30,4 +30,4 @@ ARG LEVEL_3_REF="main"
 RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_3_REF
 RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-3/bootstrap-3.fish $VARIANT
 
-CMD ["/home/linuxbrew/.linuxbrew/bin/fish", "--login", "--init-command", "source /root/Code/git/github.com/lgarron/dotfiles/fish/config.fish"]
+CMD ["fish"]

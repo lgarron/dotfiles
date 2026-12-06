@@ -1,12 +1,12 @@
 FROM debian:latest
 
-env XDG_CACHE_HOME="/home/.cache"
-env XDG_CONFIG_HOME="/home/.config"
-env XDG_DATA_HOME="/home/.local/share"
-env XDG_STATE_HOME="/home/.local/state"
+env XDG_CACHE_HOME="/root/.cache"
+env XDG_CONFIG_HOME="/root/.config"
+env XDG_DATA_HOME="/root/.local/share"
+env XDG_STATE_HOME="/root/.local/state"
 
-env CARGO_HOME="/home/cargo"
-env RUSTUP_HOME="/home/rustup"
+env CARGO_HOME="/root/cargo"
+env RUSTUP_HOME="/root/rustup"
 
 ENV PATH="/home/linuxbrew/.linuxbrew/bin:${PATH}"
 

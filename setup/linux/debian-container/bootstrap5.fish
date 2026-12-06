@@ -29,21 +29,10 @@ else
     # `node`
     $BREW install --yes node
 
-    # # Rust
-    # export CARGO_HOME=$XDG_DATA_HOME/cargo
-    # export RUSTUP_HOME=$XDG_DATA_HOME/rustup
-    # # @fish-lsp-disable-next-line 7001
-    # apt install --yes build-essential || exit 1
-    # curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- \
-    #     --yes \
-    #     --default-toolchain stable \
-    #     --profile minimal \
-    #     --no-modify-path || exit 1
-
     $BREW trust lgarron/lgarron || exit 1
-    # $BREW install --HEAD \
-    #     lgarron/lgarron/mak \
-    #     lgarron/lgarron/repo || exit 1
+    $BREW install --HEAD \
+        lgarron/lgarron/mak \
+        lgarron/lgarron/repo || exit 1
     $BREW bundle --file=./setup/Brewfiles/commandline-bootstrap.txt || exit 1
     $BREW bundle --file=./setup/Brewfiles/commandline-core.txt || exit 1
     $BREW bundle --file=./setup/Brewfiles/commandline-bulk.txt || exit 1
@@ -51,9 +40,9 @@ end
 
 brew cleanup --prune=0
 
-# Try to reset `exported/HandBrake/HandBrake config parent folder`. Doesn't work across container runs.
-# git reset --hard HEAD
 git switch --force-create main
+# Try to reset `exported/HandBrake/HandBrake config parent folder`.
+git checkout .
 
 env _FISH_MANUAL_RELOAD=true fish ~/Code/git/github.com/lgarron/dotfiles/fish/init/universal/path.fish
 

@@ -14,10 +14,11 @@ RUN git clone https://github.com/lgarron/dotfiles ~/Code/git/github.com/lgarron/
 RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap1-curl.bash
 RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap2-homebrew.bash
 RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap3-fish.bash
+RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap4-rust.fish
 
 ARG DOTFILES_REF="main"
 RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $DOTFILES_REF
 ARG VARIANT="--default"
-RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap4.fish $VARIANT
+RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap5.fish $VARIANT
 
 CMD ["/home/linuxbrew/.linuxbrew/bin/fish", "--login", "--init-command", "source /root/Code/git/github.com/lgarron/dotfiles/fish/config.fish"]

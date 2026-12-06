@@ -12,4 +12,5 @@ export PATH=/home/linuxbrew/.linuxbrew/bin:$PATH
 "$HOME/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap1-curl.bash" "$@"
 "$HOME/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap2-homebrew.bash" "$@"
 "$HOME/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap3-fish.bash" "$@"
-"$HOME/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap4.fish" "$@"
+"$HOME/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap4-rust.fish" "$@"
+"$HOME/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap5-rust.fish" "$@"

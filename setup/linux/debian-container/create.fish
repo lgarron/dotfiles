@@ -1,6 +1,6 @@
 #!/usr/bin/env -S fish --no-config --
 
-argparse minimal interactive no-cache -- $argv || exit 1
+argparse minimal no-cache -- $argv || exit 1
 
 set --local VARIANT --default
 set --local CONTAINER_TAG lgarron-debian

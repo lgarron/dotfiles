@@ -1,6 +1,6 @@
 #!/usr/bin/env -S fish --no-config --
 
-argparse default minimal interactive -- $argv
+argparse default minimal -- $argv
 
 echo "Setting up in host: "(hostname)
 
@@ -48,13 +48,3 @@ env _FISH_MANUAL_RELOAD=true fish ~/Code/git/github.com/lgarron/dotfiles/fish/in
 
 rm -f -- $HOME/.bashrc $HOME/.profile
 rm -rf -- $HOME/.cache/
-
-echo ----------------------------
-if set -ql _flag_interactive
-    echo 'Entering a `fish` shell. Press Ctrl-D to exit it, and re-enter using:'
-    echo ''
-    echo '    /home/linuxbrew/.linuxbrew/bin/fish'
-    echo ''
-    printf '\a' && sleep 0.25 && printf '\a' # bell (since there's a bell earlier, might as well have a finish bell)
-    /home/linuxbrew/.linuxbrew/bin/fish --login
-end

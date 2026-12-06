@@ -12,6 +12,10 @@ set BREW env HOMEBREW_NO_ASK=1 brew
 
 set FISH_CONFIG_DEFAULT_LOCATION "$HOME/.config/fish/config.fish"
 
+# `ping`
+# @fish-lsp-disable-next-line 7001
+apt install --yes iputils-ping
+
 rm -f $FISH_CONFIG_DEFAULT_LOCATION
 if set -ql _flag_minimal
     mkdir -p (dirname $FISH_CONFIG_DEFAULT_LOCATION)

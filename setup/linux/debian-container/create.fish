@@ -1,6 +1,11 @@
 #!/usr/bin/env -S fish --no-config --
 
-argparse minimal no-cache -- $argv || exit 1
+argparse --strict-longopts progress= minimal no-cache -- $argv || exit 1
+
+set BUILD_DEBUG_ARGS $_flag_no_cache
+if set -ql _flag_progress
+    set --append BUILD_DEBUG_ARGS --progress $_flag_progress
+end
 
 set --local VARIANT --default
 set --local CONTAINER_TAG lgarron-debian
@@ -11,7 +16,7 @@ end
 
 container system start --disable-kernel-install || exit 1
 set BUILD_COMMAND container build \
-    $_flag_no_cache \
+    $BUILD_DEBUG_ARGS \
     --tag $CONTAINER_TAG \
     --build-arg LEVEL_1_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id" setup/linux/debian-container/level-1) \
     --build-arg LEVEL_2_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id" setup/linux/debian-container/level-2) \

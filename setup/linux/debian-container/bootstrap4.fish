@@ -14,8 +14,9 @@ set FISH_CONFIG_DEFAULT_LOCATION "$HOME/.config/fish/config.fish"
 
 rm -f $FISH_CONFIG_DEFAULT_LOCATION
 if set -ql _flag_minimal
+    mkdir -p (dirname $FISH_CONFIG_DEFAULT_LOCATION)
     ln -s \
-        "$DOTFILES_ROOT/fish/config.fish" \
+        "$DOTFILES_ROOT/dotfiles/fish/.config/fish/config.fish" \
         $FISH_CONFIG_DEFAULT_LOCATION
 else
     $BREW install --yes bun make

@@ -264,9 +264,9 @@ check-for-duplicate-dependencies: setup
 
 .PHONY: create-lgarron-debian
 create-lgarron-debian:
-	setup/linux/debian-container/create.fish
+	./setup/linux/debian-container/create.fish
 
 .PHONY: create-lgarron-debian-minimal
 create-lgarron-debian-minimal:
-	setup/linux/debian-container/create.fish --minimal
+	./setup/linux/debian-container/create.fish --minimal
 

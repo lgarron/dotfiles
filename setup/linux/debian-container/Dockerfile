@@ -10,4 +10,4 @@ RUN git clone https://github.com/lgarron/dotfiles ~/Code/git/github.com/lgarron/
 RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $DOTFILES_REF
 RUN ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap.bash $VARIANT
 
-ENTRYPOINT ["/home/linuxbrew/.linuxbrew/bin/fish", "--login", "--init-command", "source /root/Code/git/github.com/lgarron/dotfiles/fish/config.fish"]
+ENTRYPOINT ["/home/linuxbrew/.linuxbrew/bin/fish", "--login"]

@@ -20,4 +20,4 @@ RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $DOTF
 ARG VARIANT="--default"
 RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap4.fish $VARIANT
 
-ENTRYPOINT ["/home/linuxbrew/.linuxbrew/bin/fish", "--login", "--interactive"]
+ENTRYPOINT ["/home/linuxbrew/.linuxbrew/bin/fish", "--login", "--init-command", "source /root/Code/git/github.com/lgarron/dotfiles/fish/config.fish"]

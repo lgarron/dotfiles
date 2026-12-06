@@ -10,8 +10,6 @@ cd "$DOTFILES_ROOT" || exit 1
 # `brew install` supports `--yes`/`--no-ask`, but `brew bundle` doesn't.
 set BREW env HOMEBREW_NO_ASK=1 brew
 
-set -l CONTAINER_NAME lgarron-debian
-
 set FISH_CONFIG_DEFAULT_LOCATION "$HOME/.config/fish/config.fish"
 
 rm -f $FISH_CONFIG_DEFAULT_LOCATION
@@ -19,7 +17,6 @@ if set -ql _flag_minimal
     ln -s \
         "$DOTFILES_ROOT/fish/config.fish" \
         $FISH_CONFIG_DEFAULT_LOCATION
-    set CONTAINER_NAME $CONTAINER_NAME"-minimal"
 else
     $BREW install --yes bun make
     env DEBIAN_FRONTEND=noninteractive make linux || exit 1
@@ -58,6 +55,9 @@ brew cleanup --prune=0
 git switch --force-create main
 
 env _FISH_MANUAL_RELOAD=true fish ~/Code/git/github.com/lgarron/dotfiles/fish/init/universal/path.fish
+
+rm -f -- $HOME/.bashrc $HOME/.profile
+rm -rf -- $HOME/.cache/
 
 echo ----------------------------
 if set -ql _flag_interactive

@@ -29,16 +29,16 @@ else
     # `node`
     $BREW install --yes node
 
-    # Rust
-    export CARGO_HOME=$XDG_DATA_HOME/cargo
-    export RUSTUP_HOME=$XDG_DATA_HOME/rustup
-    # @fish-lsp-disable-next-line 7001
-    apt install --yes build-essential || exit 1
-    curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- \
-        --yes \
-        --default-toolchain stable \
-        --profile minimal \
-        --no-modify-path || exit 1
+    # # Rust
+    # export CARGO_HOME=$XDG_DATA_HOME/cargo
+    # export RUSTUP_HOME=$XDG_DATA_HOME/rustup
+    # # @fish-lsp-disable-next-line 7001
+    # apt install --yes build-essential || exit 1
+    # curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- \
+    #     --yes \
+    #     --default-toolchain stable \
+    #     --profile minimal \
+    #     --no-modify-path || exit 1
 
     $BREW trust lgarron/lgarron || exit 1
     $BREW install --HEAD \

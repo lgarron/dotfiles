@@ -12,9 +12,10 @@ end
 container system start --disable-kernel-install || exit 1
 container build \
     $_flag_no_cache \
-    --debug --progress plain \
     --tag $CONTAINER_TAG \
-    --build-arg DOTFILES_REF=(git rev-parse HEAD) \
+    --build-arg LEVEL_1_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id" setup/linux/debian-container/level-1) \
+    --build-arg LEVEL_2_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id" setup/linux/debian-container/level-2) \
+    --build-arg LEVEL_3_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id") \
     --build-arg VARIANT=$VARIANT \
     --file setup/linux/debian-container/Dockerfile || exit 1
 

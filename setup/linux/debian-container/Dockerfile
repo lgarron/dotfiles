@@ -10,15 +10,20 @@ ENV PATH="/home/linuxbrew/.linuxbrew/bin:${PATH}"
 RUN apt update && apt install --yes git
 # TODO: support creating from mounted dir?
 RUN git clone https://github.com/lgarron/dotfiles ~/Code/git/github.com/lgarron/dotfiles
-# Do the heavy lifting in the more cacheable part, under the assumption that these scripts don't change much.
-RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap1-curl.bash
-RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap2-homebrew.bash
-RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap3-fish.bash
-RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap4-rust.fish
 
-ARG DOTFILES_REF="main"
-RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $DOTFILES_REF
+ARG LEVEL_1_REF="main"
+RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_1_REF
+RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-1/bootstrap-1a-curl.bash
+RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-1/bootstrap-1b-homebrew.bash
+RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-1/bootstrap-1c-fish.bash
+
+ARG LEVEL_2_REF="main"
+RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_2_REF
 ARG VARIANT="--default"
-RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap5.fish $VARIANT
+RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-2/bootstrap-2-rust.fish $VARIANT
+
+ARG LEVEL_3_REF="main"
+RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_3_REF
+RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-3/bootstrap-3.fish $VARIANT
 
 CMD ["/home/linuxbrew/.linuxbrew/bin/fish", "--login", "--init-command", "source /root/Code/git/github.com/lgarron/dotfiles/fish/config.fish"]

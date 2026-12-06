@@ -261,3 +261,12 @@ check-for-duplicate-dependencies: setup
 	# detected, even when there are two versions of the same package that can be
 	# trivially deduped).
 	bun x --no-install -- dedupe --check
+
+.PHONY: create-lgarron-debian
+create-lgarron-debian:
+	./setup/linux/debian-container/create.fish
+
+.PHONY: create-lgarron-debian-minimal
+create-lgarron-debian-minimal:
+	./setup/linux/debian-container/create.fish --minimal
+

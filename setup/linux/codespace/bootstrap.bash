@@ -2,6 +2,9 @@
 
 set -euo pipefail
 
+DIRNAME=$(dirname "$(dirname "$(dirname "$(dirname "${0}")")")")
+cd "${DIRNAME}"
+
 # For Codespaces
 # https://docs.github.com/en/codespaces/customizing-your-codespace/personalizing-github-codespaces-for-your-account#dotfiles
 

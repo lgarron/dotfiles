@@ -1,13 +1,29 @@
 FROM debian:latest
 
-ARG DOTFILES_REF="main"
-ARG VARIANT="--default"
+env XDG_CACHE_HOME="/home/.cache"
+env XDG_CONFIG_HOME="/home/.config"
+env XDG_DATA_HOME="/home/.local/share"
+env XDG_STATE_HOME="/home/.local/state"
 
-# TODO: support creating from mounted dir.
+ENV PATH="/home/linuxbrew/.linuxbrew/bin:${PATH}"
 
 RUN apt update && apt install --yes git
+# TODO: support creating from mounted dir?
 RUN git clone https://github.com/lgarron/dotfiles ~/Code/git/github.com/lgarron/dotfiles
-RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $DOTFILES_REF
-RUN ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/bootstrap.bash $VARIANT
 
-ENTRYPOINT ["/home/linuxbrew/.linuxbrew/bin/fish", "--login", "--init-command", "source /root/Code/git/github.com/lgarron/dotfiles/fish/config.fish"]
+ARG LEVEL_1_REF="main"
+RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_1_REF
+RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-1/bootstrap-1a-curl.bash
+RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-1/bootstrap-1b-homebrew.bash
+RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-1/bootstrap-1c-fish.bash
+
+ARG LEVEL_2_REF="main"
+RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_2_REF
+ARG VARIANT="--default"
+RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-2/bootstrap-2-rust.fish $VARIANT
+
+ARG LEVEL_3_REF="main"
+RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_3_REF
+RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-3/bootstrap-3.fish $VARIANT
+
+CMD ["/home/linuxbrew/.linuxbrew/bin/fish", "--login", "--init-command", "source /root/Code/git/github.com/lgarron/dotfiles/fish/config.fish"]

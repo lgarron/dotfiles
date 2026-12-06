@@ -35,9 +35,9 @@ if [ "$_FISH_MANUAL_RELOAD" = true ]
 end
 
 function _load_or_fail_dotfile_import
-    set -l file $HOME/Code/git/github.com/lgarron/dotfiles/fish/init/$argv[1].fish
+    set -l file $DOTFILES_FOLDER/fish/init/$argv[1].fish
     if [ "$_FISH_MANUAL_RELOAD" = true ]
-        echo "  ↪ 🐟 $file"
+        echo "  ↪ 🐟 ./init/$argv[1].fish"
     end
     source $file
 end

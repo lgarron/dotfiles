@@ -304,12 +304,31 @@ end
 
 # Containers
 
-abbr -a deb "container system start --disable-kernel-install && container run \\
-    --interactive --tty \\
-    --cpus 4 --memory 8G \\
-    lgarron-debian:latest"
+# false positive
+# @fish-lsp-disable-next-line 4004 
+function _complete_lgarron_debian_run
+    if [ "$(container system status | grep ^status | awk '{print $2}')" != running ]
+        container system start --disable-kernel-install
+    end
+    argparse minimal interactive -- $argv || exit 1
+    set --local INTERACTIVE_FLAGS
+    if set -ql _flag_minimal
+        set -- CONTAINER_SUFFIX -minimal
+    end
+    if set -ql _flag_interactive
+        set -- INTERACTIVE_FLAGS -it
+    end
+    # 4 cores is the default, so we dont' specify that.
+    echo -n "container run" $INTERACTIVE_FLAGS "--memory 8G -- lgarron-debian$CONTAINER_SUFFIX:latest"
 
-abbr -a debmin "container system start --disable-kernel-install && container run \\
-    --interactive --tty \\
-    --cpus 4 --memory 8G \\
-    lgarron-debian-minimal:latest"
+end
+
+# `-it` is `--interactive --tty`. Normally I'd spell this out, but it often makes the difference in a line overflow and is extremely common to use.
+# *d*ebian *i*nteractive
+abbr -a di --function (_curry _complete_lgarron_debian_run --interactive)
+# *d*ebian *c*ommand
+abbr -a dc --function (_curry _complete_lgarron_debian_run)
+# *d*ebian *m*inimal *i*nteractive
+abbr -a dmi --function (_curry _complete_lgarron_debian_run --minimal --interactive)
+# *d*ebian *m*inimal *c*ommand
+abbr -a dmc --function (_curry _complete_lgarron_debian_run --minimal)

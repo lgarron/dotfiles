@@ -8,7 +8,7 @@ env XDG_STATE_HOME="/root/.local/state"
 env CARGO_HOME="/root/cargo"
 env RUSTUP_HOME="/root/rustup"
 
-ENV PATH="/home/linuxbrew/.linuxbrew/bin:${PATH}"
+ENV PATH="/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/sbin:/usr/bin"
 
 RUN apt update && apt install --yes git
 # TODO: support creating from mounted dir?

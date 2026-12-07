@@ -8,6 +8,21 @@ function _fish_greeting_echo
     end
 end
 
+function _fish_container_message
+    echo -n -e "\r" # Clear any pending typed text (it will still be passed to the next prompt).
+    _fish_greeting_echo \
+        "╭────╮╭────╮╭──╮╭─╮╭─────╮╭────╮╭───╮╭──╮╭─╮╭────╮╭────╮" \
+        "│ ╭──╯│ ╭╮ ││  ╰╮ │╰─╮ ╭─╯│ ⊂⊃ │╰╮ ╭╯│  ╰╮ ││ ──┬╯│ ⊂⊃ │" \
+        "│ ╰──╮│ ╰╯ ││ ╰╮  │  │ │  │ ╭╮ │╭╯ ╰╮│ ╰╮  ││ ──┴╮│ ╷ \╯" \
+        "╰────╯╰────╯╰─╯╰──╯  ╰─╯  ╰─╯╰─╯╰───╯╰─╯╰──╯╰────╯╰─╯╰─╯"
+
+    # https://github.com/apple/container/issues/1668
+    set CPU_NUMERATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$1}")
+    set CPU_DENOMINATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$2}")
+    printf "vCPUs: %d (CPU quota: %d%%)\n" (nproc --all) (math -- "$CPU_NUMERATOR" / "$CPU_DENOMINATOR" \* 100)
+    printf "Memory: %sGiB\n" (math --scale 2 -- (awk '/MemTotal/ {print $2}' /proc/meminfo) / 1024 / 1024)
+end
+
 # If `hostname -s` is incorrect on macOS:
 #
 # 1. `dscacheutil -flushcache`
@@ -84,18 +99,12 @@ function fish_greeting
         set -g _FISH_PROMPT_LCARS_HEADER_COLOR FF88DD
         set -g _FISH_PROMPT_LCARS_TRAILER_COLOR FF88DD
         set_color FF88DD
-        echo -n -e "\r" # Clear any pending typed text (it will still be passed to the next prompt).
-        _fish_greeting_echo \
-            "╭────╮╭────╮╭──╮╭─╮╭─────╮╭────╮╭───╮╭──╮╭─╮╭────╮╭────╮" \
-            "│ ╭──╯│ ╭╮ ││  ╰╮ │╰─╮ ╭─╯│ ⊂⊃ │╰╮ ╭╯│  ╰╮ ││ ──┬╯│ ⊂⊃ │" \
-            "│ ╰──╮│ ╰╯ ││ ╰╮  │  │ │  │ ╭╮ │╭╯ ╰╮│ ╰╮  ││ ──┴╮│ ╷ \╯" \
-            "╰────╯╰────╯╰─╯╰──╯  ╰─╯  ╰─╯╰─╯╰───╯╰─╯╰──╯╰────╯╰─╯╰─╯"
-
-        # https://github.com/apple/container/issues/1668
-        set CPU_NUMERATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$1}")
-        set CPU_DENOMINATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$2}")
-        printf "vCPUs: %d (CPU quota: %d%%)\n" (nproc --all) (math -- "$CPU_NUMERATOR" / "$CPU_DENOMINATOR" \* 100)
-        printf "Memory: %sGiB\n" (math --scale 2 -- (awk '/MemTotal/ {print $2}' /proc/meminfo) / 1024 / 1024)
+        _fish_container_message
+    else if [ (cat $HOME/.config/fish/greeting_type) = container-minimal ]
+        set -g _FISH_PROMPT_LCARS_HEADER_COLOR F2B6E1
+        set -g _FISH_PROMPT_LCARS_TRAILER_COLOR F2B6E1
+        set_color F2B6E1
+        _fish_container_message
     else
         set -g _FISH_PROMPT_LCARS_HEADER_COLOR D0B699
         set -g _FISH_PROMPT_LCARS_TRAILER_COLOR D0B699

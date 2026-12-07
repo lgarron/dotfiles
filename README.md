@@ -64,6 +64,15 @@ git clone --depth 1 https://github.com/lgarron/dotfiles ~/Code/git/github.com/lg
 fish --login --init-command "source ~/Code/git/github.com/lgarron/dotfiles/fish/config.fish"
 ```
 
+Install `git` and `fish` on `debian`-based Linux if needed:
+
+```shell
+apt update || sudo apt update
+env DEBIAN_FRONTEND=noninteractive apt install --yes git fish || env DEBIAN_FRONTEND=noninteractive sudo apt install --yes git fish
+```
+
+(`env DEBIAN_FRONTEND=noninteractive` is needed to avoid a `tzdata` prompt on Ubuntu.)
+
 ## Languages, ecosystems, and runtimes
 
 - `fish`

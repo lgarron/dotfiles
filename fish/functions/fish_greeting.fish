@@ -49,7 +49,7 @@ function fish_greeting
     set -l PYTHAGORAS Pythagoras pythagoras Pythagoras.local Pythagoras.lan
     set -l HIPPASUS Hippasus hippasus Hippasus.local Hippasus.lan
 
-    set -l _CURRENT_HOSTNAME (hostname -s)
+    set -l _CURRENT_HOSTNAME "$(hostname -s)"
 
     if contains $_CURRENT_HOSTNAME $GERMAIN
         set_color B594E2
@@ -85,7 +85,7 @@ function fish_greeting
             "│  │ ╭╮ │╭╯ ╰╮│ ╭──╯│ ╭──╯│ ╭╮ │├──  ││ ╰─╯ │├──  │  │" \
             "│  ╰─╯╰─╯╰───╯╰─╯   ╰─╯   ╰─╯╰─╯╰────╯╰─────╯╰────╯  │" \
             "╰──                                                ──╯"
-    else if contains "dreamhost.com" (hostname -d)
+    else if contains "dreamhost.com" "$(hostname -d)"
         set -g _FISH_PROMPT_LCARS_HEADER_COLOR FFDD88
         set -g _FISH_PROMPT_LCARS_TRAILER_COLOR FFDD88
         set_color FFDD88
@@ -95,12 +95,12 @@ function fish_greeting
             "│ ╭╮ ││ ⊂⊃ ││ ──┬╯│ ⊂⊃ ││  \/  ││ ╰╯ ││ ╭╮ ││  ──┤╰─╮ ╭─╯" \
             "│ ╰╯ ││ \ \╯│ ──┴╮│ ╭╮ ││ │\/│ ││ ╭╮ ││ ╰╯ │├──  │  │ │  " \
             "╰───╯ ╰─╯╰─╯╰────╯╰─╯╰─╯╰─╯  ╰─╯╰─╯╰─╯╰────╯╰────╯  ╰─╯  "
-    else if [ (cat $HOME/.config/fish/greeting_type) = container ]
+    else if test -e $HOME/.config/fish/greeting_type && [ "$(cat $HOME/.config/fish/greeting_type)" = container ]
         set -g _FISH_PROMPT_LCARS_HEADER_COLOR FF88DD
         set -g _FISH_PROMPT_LCARS_TRAILER_COLOR FF88DD
         set_color FF88DD
         _fish_container_message
-    else if [ (cat $HOME/.config/fish/greeting_type) = container-minimal ]
+    else if test -e $HOME/.config/fish/greeting_type && [ "$(cat $HOME/.config/fish/greeting_type)" = container-minimal ]
         set -g _FISH_PROMPT_LCARS_HEADER_COLOR F2B6E1
         set -g _FISH_PROMPT_LCARS_TRAILER_COLOR F2B6E1
         set_color F2B6E1

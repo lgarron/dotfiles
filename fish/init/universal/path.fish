@@ -23,7 +23,6 @@ if [ "$_FISH_MANUAL_RELOAD" = true -o "$_FISH_USER_PATHS_HAS_BEEN_SET_UP" != tru
     _add_to_path "$HOME/.local/share/cargo/bin" # For Rust
     _add_to_path /opt/homebrew/bin # macOS (Apple Silicon)
     _add_to_path /home/linuxbrew/.linuxbrew/bin # for codespaces
-    _add_to_path /home/linuxbrew/.linuxbrew/sbin # for codespaces
     _add_to_path "$GOPATH/bin"
     _add_to_path $HOME/.cache/.bun/bin # For global package binary installations via `bun`
     _add_to_path /usr/local/bin # Mainly for `qs`.

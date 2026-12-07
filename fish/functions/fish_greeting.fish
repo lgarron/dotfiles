@@ -90,8 +90,12 @@ function fish_greeting
             "│ ╭──╯│ ╭╮ ││  ╰╮ │╰─╮ ╭─╯│ ⊂⊃ │╰╮ ╭╯│  ╰╮ ││ ──┬╯│ ⊂⊃ │" \
             "│ ╰──╮│ ╰╯ ││ ╰╮  │  │ │  │ ╭╮ │╭╯ ╰╮│ ╰╮  ││ ──┴╮│ ╷ \╯" \
             "╰────╯╰────╯╰─╯╰──╯  ╰─╯  ╰─╯╰─╯╰───╯╰─╯╰──╯╰────╯╰─╯╰─╯"
-        printf "CPUs: %d cores\n" (nproc --all)
-        printf "Memory: %sGB\n" (math (awk '/MemTotal/ {print $2}' /proc/meminfo) / 1000000)
+
+        # https://github.com/apple/container/issues/1668
+        set CPU_NUMERATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$1}")
+        set CPU_DENOMINATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$2}")
+        printf "vCPUs: %d (CPU quota: %d%%)\n" (nproc --all) (math -- "$CPU_NUMERATOR" / "$CPU_DENOMINATOR" \* 100)
+        printf "Memory: %sGiB\n" (math --scale 2 -- (awk '/MemTotal/ {print $2}' /proc/meminfo) / 1024 / 1024)
     else
         set -g _FISH_PROMPT_LCARS_HEADER_COLOR D0B699
         set -g _FISH_PROMPT_LCARS_TRAILER_COLOR D0B699

@@ -27,11 +27,3 @@ printf "Running:
 %s
 " "$BUILD_COMMAND"
 $BUILD_COMMAND
-
-set OUTPUT_TAR ~/Downloads/$CONTAINER_TAG.dotfiles@gen(jj log -r 'first_ancestors(@)' --count)=(git rev-parse HEAD | head -c 12).tar
-
-container image save --output $OUTPUT_TAR $CONTAINER_TAG:latest || exit 1
-
-read --prompt-str "Press enter to reveal in Finder (Ctrl-C to cancel): $OUTPUT_TAR
-" || exit 1
-reveal-macos $OUTPUT_TAR

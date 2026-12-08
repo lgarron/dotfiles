@@ -11,7 +11,7 @@
                                     "key_code": "a",
                                     "modifiers": { "mandatory": ["left_command", "left_control", "left_option"] }
                                 },
-                                "to": [{ "shell_command": "osascript -e \"tell application \\\"System Events\\\" to keystroke \\\"$(date $@ '+%B %d, %Y')\\\"\"" }],
+                                "to": [{ "shell_command": "osascript -e \"tell application \\\"System Events\\\" to keystroke \\\"$(date $@ '+%B %-d, %Y')\\\"\"" }],
                                 "type": "basic"
                             }
                         ]

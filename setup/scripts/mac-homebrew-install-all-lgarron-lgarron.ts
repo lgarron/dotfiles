@@ -1,5 +1,6 @@
 #!/usr/bin/env -S bun run --
 
+import { env } from "node:process";
 import { object, option } from "@optique/core";
 import { run } from "@optique/run";
 import { Path } from "path-class";
@@ -142,6 +143,8 @@ class Formula {
 async function reinstall(formulas: Formula[]): Promise<void> {
   await new PrintableShellCommand("brew", [
     "reinstall",
+    "--no-ask",
+    "--",
     ...formulas.map((formula) => formula.fullName),
   ]).shellOut({
     print: { skipLineWrapBeforeFirstArg: true },
@@ -182,7 +185,7 @@ export async function install(
     console.log(brewfileText);
     await new PrintableShellCommand("brew", ["bundle", "--file=-"])
       .stdin({ text: brewfileText })
-      .shellOut({ print: "inline" });
+      .shellOut({ print: "inline", env: { HOMEBREW_NO_ASK: "1", ...env } });
   }
 
   if (args.reinstall) {

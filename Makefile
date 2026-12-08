@@ -265,7 +265,7 @@ check-for-duplicate-dependencies: setup
 ########
 
 .PHONY: create-lgarron-debian
-lgarron-debian: build-lgarron-debian save-lgarron-debian
+create-lgarron-debian: build-lgarron-debian save-lgarron-debian
 
 .PHONY: build-lgarron-debian
 build-lgarron-debian:
@@ -276,12 +276,12 @@ save-lgarron-debian:
 	./setup/linux/debian-container/save.fish
 
 .PHONY: create-lgarron-debian-minimal
-lgarron-debian-minimal: build-lgarron-debian-minimal save-lgarron-debian-minimal
+create-lgarron-debian-minimal: build-lgarron-debian-minimal save-lgarron-debian-minimal
 
 .PHONY: build-lgarron-debian-minimal
 build-lgarron-debian-minimal:
 	./setup/linux/debian-container/create.fish --minimal
 
-.PHONY: 
+.PHONY: save-lgarron-debian-minimal
 save-lgarron-debian-minimal:
 	./setup/linux/debian-container/save.fish --minimal

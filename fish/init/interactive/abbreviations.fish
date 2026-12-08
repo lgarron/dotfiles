@@ -111,10 +111,10 @@ end
 ## Homebrew
 
 abbr -a w brew
-abbr -a wi "brew install"
+abbr -a wi "brew install --yes"
 abbr -a win "brew info"
-abbr -a wih "brew install --HEAD"
-abbr -a wr "brew reinstall"
+abbr -a wih "brew install --yes --HEAD"
+abbr -a wr "brew reinstall --yes"
 abbr -a wu "# try: `wun` (brew uninstall) or `wup` (brew upgrade)"
 abbr -a wun "brew uninstall"
 abbr -a wup "brew upgrade"

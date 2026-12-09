@@ -8,7 +8,8 @@ abbr -a rcu "cd $DOTFILES_FOLDER && git pull && make fish && source $HOME/.confi
 if [ "$CODESPACES" = true ]
     abbr -a rcuf "cd $DOTFILES_FOLDER && git fetch origin main && git abandon && git reset --hard origin/main && cd - && make fish && source $HOME/.config/fish/config.fish"
 end
-if contains "dreamhost.com" (hostname -d)
+# `hostname -d` returns `dreamhost.com` for `iad1-shared-b8-17.dreamhost.com`.
+if contains "dreamhost.com" ({command --search hostname &>/dev/null && hostname -d} || true)
     abbr -a rcu "git -C \"$DOTFILES_FOLDER\" pull && cd $DOTFILES_FOLDER && make dreamhost && source $HOME/.config/fish/config.fish"
     abbr -a rcuf "cd $DOTFILES_FOLDER && git fetch origin main && git abandon && git reset --hard origin/main && make dreamhost && cd - && source $HOME/.config/fish/config.fish"
 end

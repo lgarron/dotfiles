@@ -8,21 +8,6 @@ function _fish_greeting_echo
     end
 end
 
-function _fish_container_message
-    echo -n -e "\r" # Clear any pending typed text (it will still be passed to the next prompt).
-    _fish_greeting_echo \
-        "╭────╮╭────╮╭──╮╭─╮╭─────╮╭────╮╭───╮╭──╮╭─╮╭────╮╭────╮" \
-        "│ ╭──╯│ ╭╮ ││  ╰╮ │╰─╮ ╭─╯│ ⊂⊃ │╰╮ ╭╯│  ╰╮ ││ ──┬╯│ ⊂⊃ │" \
-        "│ ╰──╮│ ╰╯ ││ ╰╮  │  │ │  │ ╭╮ │╭╯ ╰╮│ ╰╮  ││ ──┴╮│ ╷ \╯" \
-        "╰────╯╰────╯╰─╯╰──╯  ╰─╯  ╰─╯╰─╯╰───╯╰─╯╰──╯╰────╯╰─╯╰─╯"
-
-    # https://github.com/apple/container/issues/1668
-    set CPU_NUMERATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$1}")
-    set CPU_DENOMINATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$2}")
-    printf "vCPUs: %d (CPU quota: %d%%)\n" (nproc --all) (math -- "$CPU_NUMERATOR" / "$CPU_DENOMINATOR" \* 100)
-    printf "Memory: %sGiB\n" (math --scale 2 -- (awk '/MemTotal/ {print $2}' /proc/meminfo) / 1024 / 1024)
-end
-
 # If `hostname -s` is incorrect on macOS:
 #
 # 1. `dscacheutil -flushcache`
@@ -49,9 +34,9 @@ function fish_greeting
     set -l PYTHAGORAS Pythagoras pythagoras Pythagoras.local Pythagoras.lan
     set -l HIPPASUS Hippasus hippasus Hippasus.local Hippasus.lan
 
-    set -l _CURRENT_HOSTNAME "$(hostname -s)"
+    set -l MACHINE_NAME "$(prompt_hostname ; or true)"
 
-    if contains $_CURRENT_HOSTNAME $GERMAIN
+    if contains $MACHINE_NAME $GERMAIN
         set_color B594E2
         echo -n -e "\r" # Clear any pending typed text (it will still be passed to the next prompt).
         _fish_greeting_echo \
@@ -61,7 +46,7 @@ function fish_greeting
             "│ │ ╰╯ ││ ──┴╮│ \ \╯│ │\/│ ││ ╭╮ │╭╯ ╰╮│ ╰╮  │ │" \
             "│ ╰────╯╰────╯╰─╯╰─╯╰─╯  ╰─╯╰─╯╰─╯╰───╯╰─╯╰──╯ │" \
             "╰──                                          ──╯"
-    else if contains $_CURRENT_HOSTNAME $PYTHAGORAS
+    else if contains $MACHINE_NAME $PYTHAGORAS
         set -g _FISH_PROMPT_LCARS_HEADER_COLOR 44CCAA
         set -g _FISH_PROMPT_LCARS_TRAILER_COLOR 66AAFF
         set_color 66AAFF
@@ -73,7 +58,7 @@ function fish_greeting
             "│  │ ╭──╯╰─╮ ╭─╯  │ │  │ ╭╮ ││ ╭╮ ││ ╰╯ ││ ╰╯ ││ \ \╯│ ╭╮ │├──  │  │" \
             "│  ╰─╯     ╰─╯    ╰─╯  ╰─╯╰─╯╰─╯╰─╯╰────╯╰────╯╰─╯╰─╯╰─╯╰─╯╰────╯  │" \
             "╰──                                                              ──╯"
-    else if contains $_CURRENT_HOSTNAME $HIPPASUS
+    else if contains $MACHINE_NAME $HIPPASUS
         set -g _FISH_PROMPT_LCARS_HEADER_COLOR FFAAFF
         set -g _FISH_PROMPT_LCARS_TRAILER_COLOR FF8888
         set_color FF8888
@@ -85,7 +70,10 @@ function fish_greeting
             "│  │ ╭╮ │╭╯ ╰╮│ ╭──╯│ ╭──╯│ ╭╮ │├──  ││ ╰─╯ │├──  │  │" \
             "│  ╰─╯╰─╯╰───╯╰─╯   ╰─╯   ╰─╯╰─╯╰────╯╰─────╯╰────╯  │" \
             "╰──                                                ──╯"
-    else if contains "dreamhost.com" "$(hostname -d)"
+    else if contains -- "dreamhost.com" (
+        # `hostname -d` returns `dreamhost.com` for `iad1-shared-b8-17.dreamhost.com`.
+        {command --search hostname &>/dev/null && hostname -d} || true
+    )
         set -g _FISH_PROMPT_LCARS_HEADER_COLOR FFDD88
         set -g _FISH_PROMPT_LCARS_TRAILER_COLOR FFDD88
         set_color FFDD88
@@ -95,21 +83,39 @@ function fish_greeting
             "│ ╭╮ ││ ⊂⊃ ││ ──┬╯│ ⊂⊃ ││  \/  ││ ╰╯ ││ ╭╮ ││  ──┤╰─╮ ╭─╯" \
             "│ ╰╯ ││ \ \╯│ ──┴╮│ ╭╮ ││ │\/│ ││ ╭╮ ││ ╰╯ │├──  │  │ │  " \
             "╰───╯ ╰─╯╰─╯╰────╯╰─╯╰─╯╰─╯  ╰─╯╰─╯╰─╯╰────╯╰────╯  ╰─╯  "
-    else if test -e $HOME/.config/fish/greeting_type && [ "$(cat $HOME/.config/fish/greeting_type)" = container ]
-        set -g _FISH_PROMPT_LCARS_HEADER_COLOR FF88DD
-        set -g _FISH_PROMPT_LCARS_TRAILER_COLOR FF88DD
-        set_color FF88DD
-        _fish_container_message
-    else if test -e $HOME/.config/fish/greeting_type && [ "$(cat $HOME/.config/fish/greeting_type)" = container-minimal ]
-        set -g _FISH_PROMPT_LCARS_HEADER_COLOR F2B6E1
-        set -g _FISH_PROMPT_LCARS_TRAILER_COLOR F2B6E1
-        set_color F2B6E1
-        _fish_container_message
     else
-        set -g _FISH_PROMPT_LCARS_HEADER_COLOR D0B699
-        set -g _FISH_PROMPT_LCARS_TRAILER_COLOR D0B699
-        echo -n "🐟 Welcome to "
-        set_color --bold
-        echo (hostname -s)
+        function _fish_container_message
+            echo -n -e "\r" # Clear any pending typed text (it will still be passed to the next prompt).
+            _fish_greeting_echo \
+                "╭────╮╭────╮╭──╮╭─╮╭─────╮╭────╮╭───╮╭──╮╭─╮╭────╮╭────╮" \
+                "│ ╭──╯│ ╭╮ ││  ╰╮ │╰─╮ ╭─╯│ ⊂⊃ │╰╮ ╭╯│  ╰╮ ││ ──┬╯│ ⊂⊃ │" \
+                "│ ╰──╮│ ╰╯ ││ ╰╮  │  │ │  │ ╭╮ │╭╯ ╰╮│ ╰╮  ││ ──┴╮│ ╷ \╯" \
+                "╰────╯╰────╯╰─╯╰──╯  ╰─╯  ╰─╯╰─╯╰───╯╰─╯╰──╯╰────╯╰─╯╰─╯"
+
+            # https://github.com/apple/container/issues/1668
+            set CPU_NUMERATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$1}")
+            set CPU_DENOMINATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$2}")
+            printf "vCPUs: %d (CPU quota: %d%%)\n" (nproc --all) (math -- "$CPU_NUMERATOR" / "$CPU_DENOMINATOR" \* 100)
+            printf "Memory: %sGiB\n" (math --scale 2 -- (awk '/MemTotal/ {print $2}' /proc/meminfo) / 1024 / 1024)
+        end
+
+        set GREETING_TYPE ({test -e $HOME/.config/fish/greeting_type && cat $HOME/.config/fish/greeting_type} || true)
+        if [ "$GREETING_TYPE" = container ]
+            set -g _FISH_PROMPT_LCARS_HEADER_COLOR FF88DD
+            set -g _FISH_PROMPT_LCARS_TRAILER_COLOR FF88DD
+            set_color FF88DD
+            _fish_container_message
+        else if [ "$GREETING_TYPE" = container-minimal ]
+            set -g _FISH_PROMPT_LCARS_HEADER_COLOR F2B6E1
+            set -g _FISH_PROMPT_LCARS_TRAILER_COLOR F2B6E1
+            set_color F2B6E1
+            _fish_container_message
+        else
+            set -g _FISH_PROMPT_LCARS_HEADER_COLOR D0B699
+            set -g _FISH_PROMPT_LCARS_TRAILER_COLOR D0B699
+            echo -n "🐟 Welcome to "
+            set_color --bold
+            printf "%s" $MACHINE_NAME
+        end
     end
 end

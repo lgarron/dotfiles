@@ -118,7 +118,7 @@ abbr -a wih "brew install --no-ask --HEAD"
 abbr -a wr "brew reinstall --no-ask"
 abbr -a wu "# try: `wun` (brew uninstall) or `wup` (brew upgrade)"
 abbr -a wun "brew uninstall"
-abbr -a wup "brew upgrade"
+abbr -a wup "brew upgrade --no-ask"
 abbr -a ws "brew search"
 abbr_subcommand brew i install
 abbr_subcommand brew in info

@@ -49,7 +49,8 @@ mac-common-dotfiles: \
 .PHONY: germain
 germain: \
 	mac-common \
-	mac-laptop
+	mac-laptop \
+	rustup
 
 .PHONY: pythagoras
 pythagoras: \
@@ -57,6 +58,7 @@ pythagoras: \
 	mac-dock-setup-pythagoras-extras \
 	mac-apps-server \
 	pythagoras-screenshots-macos \
+	rustup \
 	hushlogin # for SSH
 
 .PHONY: linux
@@ -285,3 +287,14 @@ build-lgarron-debian-minimal:
 .PHONY: save-lgarron-debian-minimal
 save-lgarron-debian-minimal:
 	./setup/linux/debian-container/save.fish --minimal
+
+########
+
+.PHONY: rustup
+rustup:
+	which /opt/homebrew/bin/rustup || \
+		curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- \
+			--yes \
+			--default-toolchain stable \
+			--profile minimal \
+			--no-modify-path 

@@ -197,6 +197,10 @@
 	/******** Rust ********/
 	"rust-analyzer.check.command": "clippy",
 	"rust-analyzer.showUnlinkedFileNotification": false,
+	"rust-analyzer.cargo.extraEnv": {
+		"CARGO_HOME": "${userHome}/.local/share/cargo",
+		"RUSTUP_HOME": "${userHome}/.local/share/rustup"
+	},
 	/******* Zig *********/
 	"zig.zls.enabled": "on",
 	/******** Codespaces ********/

@@ -56,8 +56,17 @@ else
     git gc --prune=now
 end
 
+# TODO: validation/escaping?
+function clickable_link
+    set -l URL $argv[1]
+    set -l TEXT $argv[2]
+    printf '\033]8;;%s\007%s\033]8;;\007' $URL $TEXT
+end
+
+set DOTFILES_BUILT_FROM_HASH (git rev-parse HEAD)
+
 echo "Build date: $(date "+%Y-%m-%dT%H-%M-%S") (unix time $(date "+%s"))
-Built from: https://github.com/lgarron/dotfiles/commit/$(git rev-parse HEAD)
+Built from dotfiles: $(clickable_link https://github.com/lgarron/dotfiles/commit/$DOTFILES_BUILT_FROM_HASH "$(printf "%s" $DOTFILES_BUILT_FROM_HASH | head -c 8)…")
 " >$HOME/.config/fish/greeting_build_info.txt
 
 env _FISH_MANUAL_RELOAD=true fish ~/Code/git/github.com/lgarron/dotfiles/fish/init/universal/path.fish

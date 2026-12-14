@@ -97,6 +97,7 @@ function fish_greeting
             set CPU_DENOMINATOR (cat /sys/fs/cgroup/cpu.max | awk "{print \$2}")
             printf "vCPUs: %d (CPU quota: %d%%)\n" (nproc --all) (math -- "$CPU_NUMERATOR" / "$CPU_DENOMINATOR" \* 100)
             printf "Memory: %sGiB\n" (math --scale 2 -- (awk '/MemTotal/ {print $2}' /proc/meminfo) / 1024 / 1024)
+            cat $HOME/.config/fish/greeting_build_info.txt
         end
 
         set GREETING_TYPE ({test -e $HOME/.config/fish/greeting_type && cat $HOME/.config/fish/greeting_type} || true)

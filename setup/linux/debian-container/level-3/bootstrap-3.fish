@@ -56,6 +56,10 @@ else
     git gc --prune=now
 end
 
+echo "Build date: $(date "+%Y-%m-%dT%H-%M-%S") (unix time $(date "+%s"))
+Built from: https://github.com/lgarron/dotfiles/commit/$(git rev-parse HEAD)
+" >$HOME/.config/fish/greeting_build_info.txt
+
 env _FISH_MANUAL_RELOAD=true fish ~/Code/git/github.com/lgarron/dotfiles/fish/init/universal/path.fish
 
 rm -f -- $HOME/.bashrc $HOME/.profile

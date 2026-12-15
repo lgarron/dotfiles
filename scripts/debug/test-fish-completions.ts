@@ -12,7 +12,7 @@ function parseArgs() {
   return run(
     object({
       // TODO: allow this to differ per binary source somehow?
-      useSubcommand: option("--use-subcommand"),
+      useSubcommand: option("--subcommand-mode"),
       truncateExtension: option("--truncate-extension", {
         description: message`Truncate the original file extension for the wrapper placed on the path, if there is one.`,
       }),
@@ -53,7 +53,7 @@ set -euo pipefail
 
 ${escapeArg((await binarySource.realpath()).path, true, {})} "$@"`);
     await binaryPath.chmodX();
-    const command = new PrintableShellCommand(binarySource.basename, [
+    const command = new PrintableShellCommand(binaryName, [
       args.useSubcommand ? "completions" : "--completions",
       "fish",
     ]);

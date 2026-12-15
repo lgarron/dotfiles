@@ -140,7 +140,7 @@ BREWFILE_TARGETS = \
 
 .PHONY: $(BREWFILE_TARGETS)
 $(BREWFILE_TARGETS): trust-lgarron-lgarron
-	${BREW} bundle --file=${BREWFILE_FOLDER}/$@.txt
+	${BREW} bundle --verbose --file=${BREWFILE_FOLDER}/$@.txt
 
 BREWFILE_APPS_TARGETS = \
 	mac-app-store-apps-bulk \
@@ -148,7 +148,7 @@ BREWFILE_APPS_TARGETS = \
 
 .PHONY: $(BREWFILE_APPS_TARGETS)
 $(BREWFILE_APPS_TARGETS):
-	${BREW} bundle --file=${BREWFILE_FOLDER}/$@.txt
+	${BREW} bundle --verbose --file=${BREWFILE_FOLDER}/$@.txt
 	make mac-app-defaults # Easiest way to ensure these get written.
 	qlmanage -r
 	pkill quicklook

@@ -279,39 +279,42 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     })());
   await outputFile.parent.mkdir();
 
-  const cacheDirOrSymlink = outputFile.extendBasename(".cache");
-  const cacheDir = await (async () => {
-    switch (cacheLocation) {
-      case "sourceDir": {
-        return cacheDirOrSymlink;
+  async function setupCacheDir(): Promise<Path> {
+    const cacheDirOrSymlink = outputFile.extendBasename(".cache");
+    const cacheDir = await (async () => {
+      switch (cacheLocation) {
+        case "sourceDir": {
+          return cacheDirOrSymlink;
+        }
+        case "tempDir": {
+          return (await Path.makeTempDir("hevcx-"))
+            .join(
+              `${Path.cwd.resolve(sourceFile).asRelative()}`,
+              new ErgonomicDate().multipurposeTimestamp,
+            )
+            .toggleTrailingSlash(true);
+        }
+        default: {
+          return Path.xdg.cache
+            .join(
+              "hevcx",
+              `${Path.cwd.resolve(sourceFile).asRelative()}`,
+              new ErgonomicDate().multipurposeTimestamp,
+            )
+            .toggleTrailingSlash(true);
+        }
       }
-      case "tempDir": {
-        return (await Path.makeTempDir("hevcx-"))
-          .join(
-            `${Path.cwd.resolve(sourceFile).asRelative()}`,
-            new ErgonomicDate().multipurposeTimestamp,
-          )
-          .toggleTrailingSlash(true);
-      }
-      default: {
-        return Path.xdg.cache
-          .join(
-            "hevcx",
-            `${Path.cwd.resolve(sourceFile).asRelative()}`,
-            new ErgonomicDate().multipurposeTimestamp,
-          )
-          .toggleTrailingSlash(true);
+    })();
+    console.log(`Using cache dir: ${cacheDir.blue}`);
+    if (!dryRun) {
+      await cacheDir.mkdir();
+      if (cacheLocation !== CacheLocation.SourceDir) {
+        const symlinkPath = outputFile.extendBasename(".cache");
+        await symlinkPath.rm({ force: true });
+        await cacheDir.symlink(symlinkPath);
       }
     }
-  })();
-  console.log(`Using cache dir: ${cacheDir.blue}`);
-  if (!dryRun) {
-    await cacheDir.mkdir();
-    if (cacheLocation !== CacheLocation.SourceDir) {
-      const symlinkPath = outputFile.extendBasename(".cache");
-      await symlinkPath.rm({ force: true });
-      await cacheDir.symlink(symlinkPath);
-    }
+    return cacheDir;
   }
 
   function command(options: { pass?: 1 | 2 }) {
@@ -373,7 +376,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     for (const command of commands) {
       await command.print().spawn({
         stdio: ["ignore", "inherit", "inherit"],
-        cwd: cacheDir,
+        cwd: args.singlePass ? undefined : await setupCacheDir(),
       }).success;
     }
   }

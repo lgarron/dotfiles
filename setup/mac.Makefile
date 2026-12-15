@@ -158,10 +158,11 @@ mac-apps-bulk-with-workarounds: mac-apps-bulk mac-apps-bulk-workarounds
 
 .PHONY: mac-apps-bulk-workarounds
 mac-apps-bulk-workarounds:
+	test -e /usr/local/bin/tailscale || sudo ln -s /Applications/Tailscale.app/Contents/MacOS/Tailscale /usr/local/bin/tailscale # TODO place this into the `sudo` setup.
 	mkdir -p ~/.config/fish/completions/
 	echo "# Workaround for: https://github.com/Homebrew/homebrew-cask/pull/223049" > ~/.config/fish/completions/tailscale.fish
 	echo "" >> ~/.config/fish/completions/tailscale.fish
-	tailscale completion fish >> ~/.config/fish/completions/tailscale.fish # TODO: hangs if the Tailscale system extension hasn't been installed (!)
+	tailscale completion fish >> ~/.config/fish/completions/tailscale.fish || /Applications/Tailscale.app/Contents/MacOS/Tailscale completion fish >> ~/.config/fish/completions/tailscale.fish || echo 🤷 # TODO: hangs if the Tailscale system extension hasn't been installed (!)
 
 .PHONY: mac-setup-homebrew-lgarron-lgarron
 .PHONY: mac-setup-homebrew-lgarron-lgarron

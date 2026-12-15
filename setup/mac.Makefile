@@ -17,7 +17,7 @@ mac-setup: \
 	mac-system-defaults \
 	mac-keyboard-shortcuts \
 	mac-file-defaults \
-	mac-commandline-core \
+	commandline-core \
 	mac-setup-touch-id-sudo-config \
 	mac-apps-core \
 	mac-app-store-apps-core
@@ -55,7 +55,7 @@ mac-homebrew:
 # Definitions
 
 .PHONY: mac-fish-default-shell
-mac-fish-default-shell: mac-commandline-core
+mac-fish-default-shell: commandline-core
 	cat /etc/shells | grep "`command -v fish`" > /dev/null || echo "`command -v fish`" | sudo tee -a /etc/shells
 	dscl . -read /Users/${USER} UserShell | grep "fish$$" || chsh -s "`command -v fish`"
 

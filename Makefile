@@ -106,6 +106,13 @@ reveal-path:
 	echo "Testing revealable path printing:"
 	bun run -- 'scripts/system/reveal-path/printRevealablePath.ts' -- '/Users/lgarron/Code/git/github.com/lgarron/dotfiles'
 
+fish: remove-existing-fish-config
+
+# In theory, it should be possible to avoid the need for this. In practice, it's more reliable to do this.
+.PHONY: remove-existing-fish-config
+remove-existing-fish-config:
+	rm -f ${HOME}/.config/fish/config.fish
+
 # Daemons
 
 .PHONY: lglogin

@@ -13,8 +13,8 @@ if (
 ) {
   await new PrintableShellCommand("brew", [
     "install",
-    "--cask",
-    "mysides",
+    "--no-ask",
+    "jeremy4971/mysides-swift/mysides-swift",
   ]).shellOut();
 }
 

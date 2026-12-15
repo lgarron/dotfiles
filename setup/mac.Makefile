@@ -28,7 +28,7 @@ mac-setup: \
 mac-setup-sudo: \
 	mac-homebrew \
 	commandline-bootstrap \
-	trust-lgarron-lgarron \
+	mac-setup-homebrew-trusted-taps \
 	mac-commandline-bootstrap \
 	mac-fish-default-shell \
 	prefer-wired-over-wireless-for-SMB \
@@ -125,9 +125,9 @@ mac-file-defaults:
 	-duti -s com.google.Chrome public.html all \
 		|| echo -e "\n\nCannot set HTML handler at install time. Run later or right-click an HTML file in Finder to set as default.\n\n"
 
-.PHONY: trust-lgarron-lgarron
-trust-lgarron-lgarron:
-	brew trust lgarron/lgarron
+.PHONY: mac-setup-homebrew-trusted-taps
+mac-setup-homebrew-trusted-taps:
+	${BREW} bundle --verbose --file=${BREWFILE_FOLDER}/trusted-taps.txt
 
 BREWFILE_TARGETS = \
 	mac-app-store-apps-core \
@@ -139,7 +139,7 @@ BREWFILE_TARGETS = \
 	mac-commandline-requiring-xcode
 
 .PHONY: $(BREWFILE_TARGETS)
-$(BREWFILE_TARGETS): trust-lgarron-lgarron
+$(BREWFILE_TARGETS): mac-setup-homebrew-trusted-taps
 	${BREW} bundle --verbose --file=${BREWFILE_FOLDER}/$@.txt
 
 BREWFILE_APPS_TARGETS = \
@@ -147,7 +147,7 @@ BREWFILE_APPS_TARGETS = \
 	mac-apps-bulk
 
 .PHONY: $(BREWFILE_APPS_TARGETS)
-$(BREWFILE_APPS_TARGETS):
+$(BREWFILE_APPS_TARGETS): mac-setup-homebrew-trusted-taps
 	${BREW} bundle --verbose --file=${BREWFILE_FOLDER}/$@.txt
 	make mac-app-defaults # Easiest way to ensure these get written.
 	qlmanage -r
@@ -172,11 +172,6 @@ mac-setup-homebrew-lgarron-lgarron: setup-npm-packages
 .PHONY: mac-setup-homebrew-lgarron-lgarron-reinstall
 mac-setup-homebrew-lgarron-lgarron-reinstall: setup-npm-packages
 	./setup/scripts/mac-homebrew-install-all-lgarron-lgarron.ts --reinstall
-
-.PHONY: mac-setup-homebrew-trust
-mac-setup-homebrew-trust:
-	${BREW} trust --formula oven-sh/bun/bun
-	${BREW} trust --formula jurplel/tap/instant-space-switcher
 
 .PHONY: mac-setup-touch-id-sudo-config
 mac-setup-touch-id-sudo-config:

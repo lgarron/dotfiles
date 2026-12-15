@@ -89,8 +89,8 @@ mac-file-defaults:
 
 	duti -s com.sindresorhus.Velja public.url all
 	duti -s com.google.Chrome public.svg-image all
-	duti -s com.sindresorhus.Velja http all # TODO
-	duti -s com.sindresorhus.Velja https all # TODO
+	duti -s com.sindresorhus.Velja http all || echo 🤷 # TODO
+	duti -s com.sindresorhus.Velja https all || echo 🤷 # TODO
 
 	# duti -s com.microsoft.vscode public.data all # TODO
 	duti -s com.microsoft.vscode public.plain-text all

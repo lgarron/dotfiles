@@ -55,7 +55,7 @@ cask "safari-technology-preview"
 
 cask "betterzip"
 # cask "qlmarkdown" # Now using Obsidian for this (as of 2026-10-17)
-cask "qlstephen"
+cask "MyCometG3/qlstephenswift/qlstephenswift"
 cask "suspicious-package"
 cask "thumbhost3mf"
 # cask "quicklook-json" # TODO: discontinued

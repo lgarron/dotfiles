@@ -43,7 +43,8 @@ end
 
 # Remove `rust` from Homebrew (used to build formulas) in order to save gigabytes. We still have `rustup`, if installed above.
 brew uninstall --ignore-dependencies rust
-brew cleanup --prune=0
+brew cleanup --scrub --prune=all
+rm -rf (brew --cache)
 
 git switch --force-create main
 # Try to reset `exported/HandBrake/HandBrake config parent folder`.

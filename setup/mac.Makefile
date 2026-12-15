@@ -90,7 +90,10 @@ mac-file-defaults:
 	duti -s com.sindresorhus.Velja public.url all
 	duti -s com.google.Chrome public.svg-image all
 	duti -s com.sindresorhus.Velja http all || echo 🤷 # TODO
-	duti -s com.sindresorhus.Velja https all || echo 🤷 # TODO
+	# Note: it seems that the handler for `.html` files cannot be set separately from the default browser.
+	duti -s com.sindresorhus.Velja public.html all || echo 🤷 # TODO
+	duti -s com.sindresorhus.Velja https all \
+		|| echo -e "\n\nCannot set HTML handler at install time. Run later or right-click an HTML file in Finder to set as default.\n\n"
 
 	# duti -s com.microsoft.vscode public.data all # TODO
 	duti -s com.microsoft.vscode public.plain-text all
@@ -120,9 +123,7 @@ mac-file-defaults:
 	duti -s org.videolan.vlc public.m3u-playlist
 
 	# https://github.com/moretension/duti/issues/29
-	-duti -s com.google.Chrome org.ietf.mhtml all \
-		|| echo -e "\n\nCannot set HTML handler at install time. Run later or right-click an HTML file in Finder to set as default.\n\n"
-	-duti -s com.google.Chrome public.html all \
+	duti -s com.google.Chrome org.ietf.mhtml all \
 		|| echo -e "\n\nCannot set HTML handler at install time. Run later or right-click an HTML file in Finder to set as default.\n\n"
 
 .PHONY: mac-setup-homebrew-trusted-taps

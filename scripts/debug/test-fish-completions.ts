@@ -13,6 +13,9 @@ function parseArgs() {
     object({
       // TODO: allow this to differ per binary source somehow?
       useSubcommand: option("--use-subcommand"),
+      truncateExtension: option("--truncate-extension", {
+        description: message`Truncate the original file extension for the wrapper placed on the path, if there is one.`,
+      }),
       binarySources: multiple(
         argument(sourceFile({ metavar: "BINARY_SOURCES" })),
         { min: 1 },
@@ -40,7 +43,9 @@ export async function testCompletions(
   const sourcingCommands: string[] = [];
   // TODO: warn on dupes?
   for (const binarySource of args.binarySources) {
-    const binaryName = binarySource.basename;
+    const binaryName = args.truncateExtension
+      ? binarySource.basename.truncateBasename()
+      : binarySource.basename;
     const binaryPath = binPath.join(binaryName);
     await binaryPath.write(`#!/usr/bin/env bash
 

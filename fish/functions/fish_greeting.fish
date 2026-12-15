@@ -116,7 +116,7 @@ function fish_greeting
             set -g _FISH_PROMPT_LCARS_TRAILER_COLOR D0B699
             echo -n "🐟 Welcome to "
             set_color --bold
-            printf "%s" $MACHINE_NAME
+            printf "%s\n" $MACHINE_NAME
         end
     end
 end

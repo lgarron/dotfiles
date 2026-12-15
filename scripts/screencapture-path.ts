@@ -8,6 +8,10 @@ import { Path } from "path-class";
 import { PrintableShellCommand } from "printable-shell-command";
 import { bySubcommand } from "./lib/optique.ts";
 
+const UNKNOWN_MACHINE_SCREENSHOTS_DIR = Path.homedir.join(
+  "Desktop/Screenshots/",
+);
+
 const HOSTNAME_TO_ROOT_SCREENSHOTS_DIR: Record<string, Path> = {
   Germain: Path.homedir.join("Dropbox/Screenshots/"),
   Pythagoras: new Path("/Volumes/Samos/Pythagoras/Users/lgarron/Dropbox/"),
@@ -48,10 +52,12 @@ function parseArgs() {
 
 function getPath(): Path {
   const cachedHostname = hostname();
-  const path = HOSTNAME_TO_ROOT_SCREENSHOTS_DIR[cachedHostname];
+  let path = HOSTNAME_TO_ROOT_SCREENSHOTS_DIR[cachedHostname];
   if (!path) {
-    throw new Error(`Invalid hostname detected: ${cachedHostname}`);
+    throw new Error(`Invalid hostname detected: ${cachedHostname}
+Falling back to a generic path.`);
   }
+  path ??= UNKNOWN_MACHINE_SCREENSHOTS_DIR;
   const date = new ErgonomicDate();
   return path.join(
     `${cachedHostname} Screenshots`,

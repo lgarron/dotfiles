@@ -18,6 +18,7 @@ mac-setup: \
 	mac-keyboard-shortcuts \
 	mac-file-defaults \
 	commandline-core \
+	mac-commandline-core \
 	mac-setup-touch-id-sudo-config \
 	mac-apps-core \
 	mac-app-store-apps-core
@@ -26,6 +27,7 @@ mac-setup: \
 .PHONY: mac-setup-sudo
 mac-setup-sudo: \
 	mac-homebrew \
+	commandline-bootstrap \
 	mac-commandline-bootstrap \
 	mac-fish-default-shell \
 	prefer-wired-over-wireless-for-SMB \
@@ -127,7 +129,7 @@ BREWFILE_TARGETS = \
 	mac-apps-core \
 	mac-apps-server \
 	commandline-bootstrap mac-commandline-bootstrap \
-	commandline-core \
+	commandline-core mac-commandline-core \
 	commandline-bulk mac-commandline-bulk \
 	mac-commandline-requiring-xcode
 

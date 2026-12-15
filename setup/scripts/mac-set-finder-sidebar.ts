@@ -95,27 +95,31 @@ async function updateSidebar(targetEntries: [string, Path][]) {
   }
 }
 
+async function handleGermain() {
+  const targetEntries: [string, Path][] = [
+    ["lgarron", Path.homedir],
+    ["Downloads", Path.homedir.join("./Downloads/")],
+    ["Uploads", Path.homedir.join("./Uploads/")],
+    [
+      "iCloud Drive",
+      Path.homedir.join("./Library/Mobile Documents/com~apple~CloudDocs/"),
+    ],
+    ["Dropbox", Path.homedir.join("./Dropbox/")],
+    ["Germain Locations", Path.homedir.join("./Germain Locations/")],
+    ["3D Printing", Path.homedir.join("./Dropbox/3D Printing/")],
+    ["Volumes", new Path("/Volumes/")],
+    [
+      "Trenzalore Locations",
+      new Path("/Volumes/Trenzalore/Meta/Trenzalore Locations/"),
+    ],
+    ["2026", new Path("/Volumes/Trenzalore/Video Editing/2026/")],
+  ];
+  await updateSidebar(targetEntries);
+}
+
 switch (currentHostname) {
   case "Germain": {
-    const targetEntries: [string, Path][] = [
-      ["lgarron", Path.homedir],
-      ["Downloads", Path.homedir.join("./Downloads/")],
-      ["Uploads", Path.homedir.join("./Uploads/")],
-      [
-        "iCloud Drive",
-        Path.homedir.join("./Library/Mobile Documents/com~apple~CloudDocs/"),
-      ],
-      ["Dropbox", Path.homedir.join("./Dropbox/")],
-      ["Germain Locations", Path.homedir.join("./Germain Locations/")],
-      ["3D Printing", Path.homedir.join("./Dropbox/3D Printing/")],
-      ["Volumes", new Path("/Volumes/")],
-      [
-        "Trenzalore Locations",
-        new Path("/Volumes/Trenzalore/Meta/Trenzalore Locations/"),
-      ],
-      ["2026", new Path("/Volumes/Trenzalore/Video Editing/2026/")],
-    ];
-    await updateSidebar(targetEntries);
+    await handleGermain();
     break;
   }
   case "Pythagoras": {
@@ -149,62 +153,12 @@ switch (currentHostname) {
     await updateSidebar(targetEntries);
     break;
   }
-  // biome-ignore lint/suspicious/noFallthroughSwitchClause: https://github.com/biomejs/biome/issues/3235
   case "Hippasus": {
-    exit(0);
+    console.error("Not siderbar settings for this machine.");
+    break;
   }
   default: {
-    throw new Error("Unrecognized machine.");
+    console.error("Unrecognized machine. Falling back to Germain settings.");
+    await handleGermain();
   }
 }
-
-// set -l _CURRENT_HOSTNAME (hostname -s)
-// if contains $_CURRENT_HOSTNAME Germain
-//     echo foo (mysides list)
-//     if not contains "(mysides list)" "lgarron -> file:///Users/lgarron/
-// Downloads -> file:///Users/lgarron/Downloads/
-// Uploads -> file:///Users/lgarron/Uploads/
-// iCloud Drive -> file:///Users/lgarron/Library/Mobile%20Documents/com~apple~CloudDocs/
-// Dropbox -> file:///Users/lgarron/Dropbox/
-// Germain Locations -> file:///Users/lgarron/%F0%9F%8F%A1%20Germain%20Locations/
-// 3D Printing -> file:///Users/lgarron/Dropbox/3D%20Printing/
-// Volumes -> file:///Volumes/
-// Trenzalore Locations -> file:///Volumes/Trenzalore/Meta/Trenzalore%20Locations/
-// 2026 -> file:///Volumes/Trenzalore/Video%20Editing/2026/
-// "
-//         # TODO: this permission prompt requires user interaction, and doesn't work over e.g. SSH?
-//         sfltool clear com.apple.LSSharedFileList.FavoriteItems
-
-//         mysides add lgarron (to_file_url "$HOME")
-//         mysides add Downloads (to_file_url "$HOME/Downloads/")
-//         mysides add Uploads (to_file_url "$HOME/Uploads/")
-//         mysides add "iCloud Drive" (to_file_url "$HOME/Library/Mobile Documents/com~apple~CloudDocs")
-//         mysides add Dropbox (to_file_url "$HOME/Dropbox/")
-//         mysides add "Germain Locations" (to_file_url "$HOME/Germain Locations/")
-//         mysides add "3D Printing" (to_file_url "$HOME/Dropbox/3D Printing/")
-//         mysides add Volumes (to_file_url "/Volumes/")
-//         mysides add "Trenzalore Locations" (to_file_url "/Volumes/Trenzalore/Meta/Trenzalore Locations/")
-//         mysides add 2026 (to_file_url "/Volumes/Trenzalore/Video Editing/2026/")
-//     end
-// else if contains $_CURRENT_HOSTNAME Pythagoras
-
-//     # TODO: this permission prompt requires user interaction, and doesn't work over e.g. SSH?
-//     sfltool clear com.apple.LSSharedFileList.FavoriteItems
-
-//     mysides add lgarron (to_file_url "/Users/lgarron/")
-//     mysides add Dropbox (to_file_url "/Volumes/Samos/Pythagoras/Users/lgarron/Dropbox/")
-//     mysides add "Google Drive" (to_file_url "/Users/lgarron/Google Drive/")
-//     mysides add OneDrive-Personal (to_file_url "/Users/lgarron/Library/CloudStorage/OneDrive-Personal/")
-//     mysides add Downloads (to_file_url "/Users/lgarron/Downloads/")
-//     mysides add Desktop (to_file_url "/Users/lgarron/Desktop/")
-//     mysides add Volumes (to_file_url "/Volumes/")
-//     mysides add 2026 (to_file_url "/Volumes/Trenzalore/Video Editing/2026/")
-//     mysides add "Trenzalore Locations" (to_file_url "/Volumes/Trenzalore/Meta/Trenzalore Locations/")
-//     mysides add "HEVC archived.savedSearch" (to_file_url "/Users/lgarron/Library/Saved Searches/HEVC archived.savedSearch")
-//     mysides add "HEVC archived (from testing).savedSearch" (to_file_url "/Users/lgarron/Library/Saved Searches/HEVC archived (from testing).savedSearch")
-
-// else
-
-//     echo "Unrecognized machine. Leaving the Finder sidebar alone."
-
-// end

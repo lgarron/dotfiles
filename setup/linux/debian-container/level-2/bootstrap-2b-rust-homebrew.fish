@@ -9,7 +9,7 @@ echo "Setting up in host: "(hostname)
 set --local DOTFILES_ROOT "$HOME/Code/git/github.com/lgarron/dotfiles"
 cd "$DOTFILES_ROOT" || exit 1
 
-# `brew install` supports `--yes`/`--no-ask`, but `brew bundle` doesn't.
+# `brew install` supports --no-ask`, but `brew bundle` doesn't.
 set BREW env HOMEBREW_NO_ASK=1 brew
 
 set FISH_CONFIG_DEFAULT_LOCATION "$HOME/.config/fish/config.fish"

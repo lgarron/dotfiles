@@ -32,11 +32,9 @@ RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/s
 ARG LEVEL_3B_REF="main"
 RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_3B_REF
 RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-3/bootstrap-3b-make-linux.fish $VARIANT
-ARG LEVEL_3C_REF="main"
-RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_3C_REF
+ARG FINAL_REF="main"
+RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $FINAL_REF
 RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-3/bootstrap-3c-cleanup.fish $VARIANT
-ARG LEVEL_3D_REF="main"
-RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_3D_REF
 RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-3/bootstrap-3d-greeting.fish $VARIANT
 
 CMD ["fish"]

@@ -22,8 +22,7 @@ set BUILD_COMMAND container build \
     --build-arg LEVEL_2_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id" setup/linux/debian-container/level-2/) \
     --build-arg LEVEL_3A_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id" setup/linux/debian-container/level-3/bootstrap-3a*.fish) \
     --build-arg LEVEL_3B_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id" setup/linux/debian-container/level-3/bootstrap-3b*.fish) \
-    --build-arg LEVEL_3C_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id" setup/linux/debian-container/level-3/bootstrap-3c*.fish) \
-    --build-arg LEVEL_3D_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id" setup/linux/debian-container/level-3/bootstrap-3d*.fish) \
+    --build-arg FINAL_REF=(jj log --limit 1 -r "::here" --no-graph -T "commit_id") \
     --build-arg VARIANT=$VARIANT \
     --file setup/linux/debian-container/Dockerfile || exit 1
 printf "Running:

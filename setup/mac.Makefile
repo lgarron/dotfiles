@@ -28,6 +28,7 @@ mac-setup: \
 mac-setup-sudo: \
 	mac-homebrew \
 	commandline-bootstrap \
+	trust-lgarron-lgarron \
 	mac-commandline-bootstrap \
 	mac-fish-default-shell \
 	prefer-wired-over-wireless-for-SMB \
@@ -124,6 +125,10 @@ mac-file-defaults:
 	-duti -s com.google.Chrome public.html all \
 		|| echo -e "\n\nCannot set HTML handler at install time. Run later or right-click an HTML file in Finder to set as default.\n\n"
 
+.PHONY: trust-lgarron-lgarron
+trust-lgarron-lgarron:
+	brew trust lgarron/lgarron
+
 BREWFILE_TARGETS = \
 	mac-app-store-apps-core \
 	mac-apps-core \
@@ -134,7 +139,7 @@ BREWFILE_TARGETS = \
 	mac-commandline-requiring-xcode
 
 .PHONY: $(BREWFILE_TARGETS)
-$(BREWFILE_TARGETS):
+$(BREWFILE_TARGETS): trust-lgarron-lgarron
 	${BREW} bundle --file=${BREWFILE_FOLDER}/$@.txt
 
 BREWFILE_APPS_TARGETS = \

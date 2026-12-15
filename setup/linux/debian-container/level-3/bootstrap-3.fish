@@ -41,6 +41,8 @@ else
     $BREW bundle --file=./setup/Brewfiles/commandline-bulk.txt || exit 1
 end
 
+# Remove `rust` from Homebrew (used to build formulas) in order to save gigabytes. We still have `rustup`, if installed above.
+brew uninstall --ignore-dependencies rust
 brew cleanup --prune=0
 
 git switch --force-create main

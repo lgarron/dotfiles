@@ -54,6 +54,8 @@ make \
     mac-common
 ```
 
+TODO: without Xcode (which is installed from the app store), Swift scripts won't build.
+
 ## Ubuntu/Linux
 
 1. Install `bun` from: https://bun.sh/

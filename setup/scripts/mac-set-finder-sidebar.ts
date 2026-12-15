@@ -1,7 +1,6 @@
 #!/usr/bin/env -S bun run --
 
 import { default as assert } from "node:assert";
-import { exit } from "node:process";
 import { Path } from "path-class";
 import { PrintableShellCommand } from "printable-shell-command";
 

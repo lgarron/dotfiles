@@ -42,6 +42,18 @@ Note that `make mac-common` is what actually installs Homebrew, but the previous
 
 See [`./exported/`](./exported/) for files that must be manually exported/imported.
 
+### Without app store
+
+For step 5, use:
+
+```shell
+export PATH="$PATH:/opt/homebrew/bin"
+make \
+    -o mac-app-store-apps-core \
+    -o mac-app-store-apps-bulk \
+    mac-common
+```
+
 ## Ubuntu/Linux
 
 1. Install `bun` from: https://bun.sh/

@@ -19,7 +19,6 @@ if [ "$_FISH_MANUAL_RELOAD" = true -o "$_FISH_USER_PATHS_HAS_BEEN_SET_UP" != tru
     end
     set -e fish_user_paths
 
-    # TODO: dedupe with `trampoline.fish`
     _add_to_path "$HOME/.local/share/cargo/bin" # For Rust
     _add_to_path /opt/homebrew/bin # macOS (Apple Silicon)
     _add_to_path /home/linuxbrew/.linuxbrew/bin # for codespaces

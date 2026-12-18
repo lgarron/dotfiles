@@ -376,7 +376,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     for (const command of commands) {
       await command.print().spawn({
         stdio: ["ignore", "inherit", "inherit"],
-        cwd: args.singlePass ? undefined : await setupCacheDir(),
+        cwd: singlePass ? undefined : await setupCacheDir(),
       }).success;
     }
   }

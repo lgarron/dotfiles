@@ -3,6 +3,5 @@ tap "jeremy4971/mysides-swift", trusted: { formulae: ["mysides"] }
 tap "jurplel/tap", trusted: { formulae: ["instant-space-switcher"] }
 tap "lgarron/lgarron", "https://github.com/lgarron/dotfiles.git", trusted: true
 tap "mycometg3/qlstephenswift", "https://github.com/MyCometG3/homebrew-qlstephenswift", trusted: { formulae: ["qlstephenswift"] }
-tap "oven-sh/bun", trusted: { formulae: ["bun"] }
 tap "teamookla/speedtest", trusted: { formulae: ["speedtest"] }
 tap "waydabber/betterdisplay", trusted: { formulae: ["betterdisplaycli"] }

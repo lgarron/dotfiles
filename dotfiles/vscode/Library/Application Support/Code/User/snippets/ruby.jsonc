@@ -2,7 +2,7 @@
 	"depends_on \"…\"": {
 		"prefix": "depends_on",
 		"body": [
-			"depends_on \"${0:oven-sh/bun/bun}\""
+			"depends_on \"${0:bun}\""
 		],
 		"description": "Depends on˘ (Homebrew)"
 	}

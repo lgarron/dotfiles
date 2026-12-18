@@ -19,6 +19,7 @@ import { ErgonomicDate } from "ergonomic-date";
 import { fileInOut } from "optique-helpers";
 import { Path } from "path-class";
 import { PrintableShellCommand } from "printable-shell-command";
+import { notifyOption } from "../lib/notify.ts";
 import { byOption } from "../lib/optique.ts";
 import { TIMESTAMP_AND_GIT_HEAD_HASH } from "../lib/TIMESTAMP_AND_GIT_HEAD_HASH.ts";
 import { transferFileDates } from "../lib/transferFileDates.ts";
@@ -175,6 +176,7 @@ export function parseArgs() {
             description: message`Analyze VMAF of the output.`,
           }),
         ),
+        notify: notifyOption(),
       }),
       object("File handling", {
         poll: pollOption({ default: "auto" }),
@@ -317,53 +319,56 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     return cacheDir;
   }
 
-  function command(options: { pass?: 1 | 2 }) {
+  function pass(options: { pass?: 1 | 2 }) {
     const x265ParamsForPass = options.pass
       ? [`pass=${options.pass}`, ...x265Params]
       : x265Params;
     const { sourceFile: _, ...serializedArgs } = args;
 
-    return new PrintableShellCommand("ffmpeg", [
-      ...threadsParams,
-      ["-i", Path.cwd.resolve(sourceFile)],
-      ["-c:v", "libx265"],
-      // TODO: pass `-an` in first pass. https://trac.ffmpeg.org/wiki/Encode/H.265#Two-PassExample
-      ["-x265-params", x265ParamsForPass.join(":")],
-      ["-c:a", "copy"],
-      ...additionalParams,
-      ["-tag:v", "hvc1"],
-      // TODO: transfer HiDPI hint (e.g. for screencaps):
-      //
-      // - https://video.stackexchange.com/a/32860
-      // - https://trac.ffmpeg.org/ticket/7045
-      ["-movflags", "+faststart"],
-      [
-        "-movflags",
-        "use_metadata_tags",
-        "-map_metadata",
-        "0",
-        "-metadata",
-        `hevcx-version=${TIMESTAMP_AND_GIT_HEAD_HASH}`,
-        "-metadata",
-        `hevcx-args=${JSON.stringify(serializedArgs)}`,
-      ],
-      ...threadsParams,
-      ...(options.pass === 1
-        ? [["-an", "-f", "null", "/dev/null"]]
-        : [Path.cwd.resolve(outputFile)]),
-    ]);
+    return {
+      command: new PrintableShellCommand("ffmpeg", [
+        ...threadsParams,
+        ["-i", Path.cwd.resolve(sourceFile)],
+        ["-c:v", "libx265"],
+        // TODO: pass `-an` in first pass. https://trac.ffmpeg.org/wiki/Encode/H.265#Two-PassExample
+        ["-x265-params", x265ParamsForPass.join(":")],
+        ["-c:a", "copy"],
+        ...additionalParams,
+        ["-tag:v", "hvc1"],
+        // TODO: transfer HiDPI hint (e.g. for screencaps):
+        //
+        // - https://video.stackexchange.com/a/32860
+        // - https://trac.ffmpeg.org/ticket/7045
+        ["-movflags", "+faststart"],
+        [
+          "-movflags",
+          "use_metadata_tags",
+          "-map_metadata",
+          "0",
+          "-metadata",
+          `hevcx-version=${TIMESTAMP_AND_GIT_HEAD_HASH}`,
+          "-metadata",
+          `hevcx-args=${JSON.stringify(serializedArgs)}`,
+        ],
+        ...threadsParams,
+        ...(options.pass === 1
+          ? [["-an", "-f", "null", "/dev/null"]]
+          : [Path.cwd.resolve(outputFile)]),
+      ]),
+      info: serializedArgs,
+    };
   }
 
-  const commands = singlePass
-    ? [command({})]
-    : [command({ pass: 1 }), command({ pass: 2 })];
+  const passes = singlePass
+    ? [pass({})]
+    : [pass({ pass: 1 }), pass({ pass: 2 })];
 
   console.log("");
   console.log(dryRun ? `Commands (dry run): ${dryRun}` : "Running commands:");
   if (dryRun) {
     console.log("");
-    for (const command of commands) {
-      command.print();
+    for (const pass of passes) {
+      pass.command.print();
     }
     console.log("");
   } else {
@@ -373,11 +378,27 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
      * - Prevents cats from messing with `ffmpeg` during encoding.
      * - Allows queueing up a command (because keystrokes will be sent to the shell) — particularly useful for `pt1`.
      * */
-    for (const command of commands) {
-      await command.print().spawn({
+    let i = 0;
+    for (const command of passes) {
+      i++;
+      await command.command.print().spawn({
         stdio: ["ignore", "inherit", "inherit"],
         cwd: singlePass ? undefined : await setupCacheDir(),
       }).success;
+      // Excise some args that don't affect the output encoding.
+      const {
+        cacheLocation,
+        notify,
+        poll,
+        transferTimestamps,
+        reveal,
+        ...info
+      } = command.info;
+      notify?.send({
+        title: sourceFile.path,
+        message: `Finished pass ${i}/${passes.length} with args: ${JSON.stringify(info)}`,
+        execute: { reveal: outputFile },
+      });
     }
   }
 

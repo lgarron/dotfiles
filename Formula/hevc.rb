@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Hevc < Formula
-  desc "🎞️ Encode a file using HEVC."
+  desc "🎞️ Encode a file using HEVC with `hevc_videotoolbox`."
   homepage "https://github.com/lgarron/dotfiles"
   head "https://github.com/lgarron/dotfiles.git", :branch => "main"
 
@@ -17,8 +17,5 @@ class Hevc < Formula
 
     bin.install "./.temp/bin/hevc" => "hevc"
     generate_completions_from_executable(bin/"hevc", "--completions")
-
-    bin.install "./.temp/bin/hevcx" => "hevcx"
-    generate_completions_from_executable(bin/"hevcx", "--completions")
   end
 end

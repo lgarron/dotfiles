@@ -77,7 +77,6 @@ dreamhost: common
 PACKAGES  =
 PACKAGES += bun
 PACKAGES += compressor
-PACKAGES += final-cut-pro
 PACKAGES += fish
 PACKAGES += git
 PACKAGES += hushlogin

@@ -121,6 +121,10 @@ mac-file-defaults:
 
 	duti -s org.videolan.vlc public.playlist
 	duti -s org.videolan.vlc public.m3u-playlist
+	
+	duti -s com.bambulab.bambu-studio com.bambulab.3mf
+	duti -s com.bambulab.bambu-studio com.preview3mf.3mf-file
+	duti -s com.bambulab.bambu-studio com.orcaslicer.3mf
 
 	# https://github.com/moretension/duti/issues/29
 	duti -s com.google.Chrome org.ietf.mhtml all \

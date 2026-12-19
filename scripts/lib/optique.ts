@@ -9,7 +9,7 @@ import { Path } from "path-class";
 
 const VERSION_STRING = await versionString(
   Path.resolve("../../", import.meta.url),
-  "https://codeberg.org/lgarron/erasabilize/src/commit/",
+  "https://github.com/lgarron/dotfiles/commit/",
   globalThis.DEV_CONFIG_EMBEDDED_VERSION_INFO,
 );
 

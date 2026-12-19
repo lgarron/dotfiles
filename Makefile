@@ -36,6 +36,7 @@ mac-common-dotfiles: \
 	common \
 	mac-text-encoding \
 	compressor \
+	final-cut-pro \
 	karabiner \
 	lglogin \
 	minecraft \
@@ -98,6 +99,13 @@ PACKAGES += zellij
 .PHONY: $(PACKAGES)
 $(PACKAGES): setup-npm-packages
 	${LSTOW} -- ./dotfiles/$@ ~/
+
+PACKAGES_OVERWRITE  =
+PACKAGES_OVERWRITE += final-cut-pro
+
+.PHONY: $(PACKAGES_OVERWRITE)
+$(PACKAGES_OVERWRITE):
+	cp -R -- ./dotfiles-overwrite/$@/ ~/
 
 .PHONY: reveal-path
 reveal-path:

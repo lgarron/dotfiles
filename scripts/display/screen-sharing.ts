@@ -202,6 +202,9 @@ export async function prep(args: SubcommandArgs<"prep">): Promise<void> {
     });
     displayToDisconnect?.disconnect();
   }
+
+  // Try to wake the screen.
+  new PrintableShellCommand("caffeinate", ["-u", ["-t", "60"]]).spawnDetached();
 }
 
 if (import.meta.main) {

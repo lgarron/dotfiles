@@ -60,7 +60,7 @@ abbr -a _vv_abbr --regex vv --position anywhere -- --version
 _fish_abbreviate_binary_from_homebrew --lgarron hx hevcx
 abbr -a hxh hevcx-HEAD
 abbr_anyarg hevcx t --cache-in-temp-dir
-abbr_anyarg hevcx n --notify pushover
+abbr_anyarg hevcx n "--notify pushover"
 
 abbr_anyarg fish p --private
 

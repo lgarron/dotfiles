@@ -395,7 +395,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
         ...info
       } = command.info;
       notify?.send({
-        title: sourceFile.path,
+        title: sourceFile.basename.path,
         message: `Finished pass ${i}/${passes.length} with args: ${JSON.stringify(info)}`,
         execute: { reveal: outputFile },
       });

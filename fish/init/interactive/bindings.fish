@@ -47,9 +47,9 @@ bind 'alt-"' "commandline -i '\\\"'"
 # VS Code shell input workarounds
 
 bind alt-shift-— "commandline -i —"
-bind alt-shift-Æ "commandline -i '\\\"'"
+bind æ "commandline -i '\\\"'"
 bind alt-≈ "commandline -i '≈'"
 
 # iTerm shell input workarounds
 
-bind Æ "commandline -i '\\\"'"
+bind alt-æ "commandline -i '\\\"'"

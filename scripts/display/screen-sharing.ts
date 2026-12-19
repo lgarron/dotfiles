@@ -198,10 +198,9 @@ export async function connect(args: SubcommandArgs<"connect">): Promise<void> {
 
 export async function prep(args: SubcommandArgs<"prep">): Promise<void> {
   // Try to wake the screen.
-  new PrintableShellCommand("/usr/bin/caffeinate", [
-    "-u",
-    ["-t", "60"],
-  ]).spawnDetached();
+  new PrintableShellCommand("/usr/bin/caffeinate", ["-u", ["-t", "60"]])
+    .print({ argumentLineWrapping: "inline" })
+    .spawnDetached();
 
   const display = await getByName(args.display);
   display.resolution.set(args.resolution);

@@ -23,8 +23,8 @@ abbr -a cdd cd-dir
 abbr -a dlf "cd ~/Downloads"
 abbr -a - "cd -"
 
-abbr -a o open-macos
-abbr -a r reveal-macos
+_fish_abbreviate_binary_from_homebrew --lgarron o open-macos
+_fish_abbreviate_binary_from_homebrew --lgarron r reveal-macos
 
 ## Programs and commands
 
@@ -45,7 +45,7 @@ abbr -a sha1 "openssl dgst -sha1"
 abbr -a sha256 "openssl dgst -sha256"
 abbr -a sha512 "openssl dgst -sha512"
 
-abbr -a zj zellij
+_fish_abbreviate_binary_from_homebrew zj zellij
 abbr_subcommand zellij a attach
 abbr_subcommand_arg zellij c --create attach
 abbr -a za "zellij attach --create"
@@ -57,7 +57,7 @@ abbr -a lock-screen "pmset displaysleepnow # lock macOS screen"
 abbr -a _hh_abbr --regex hh --position anywhere -- --help
 abbr -a _vv_abbr --regex vv --position anywhere -- --version
 
-abbr -a hx hevcx
+_fish_abbreviate_binary_from_homebrew --lgarron hx hevcx
 abbr -a hxh hevcx-HEAD
 abbr_anyarg hevcx t --cache-in-temp-dir
 abbr_anyarg hevcx n --notify pushover
@@ -84,7 +84,7 @@ abbr -a rgc --position command --function abbr_rgc_fn --set-cursor
 
 ## SSH
 
-abbr -a s ssh
+_fish_abbreviate_binary s ssh
 abbr -a sp "sshping -H"
 abbr -a sshping "sshping -H"
 
@@ -112,7 +112,7 @@ end
 
 ## Homebrew
 
-abbr -a w brew
+_fish_abbreviate_binary w brew
 abbr -a wi "brew install --no-ask"
 abbr -a win "brew info"
 abbr -a wih "brew install --no-ask --HEAD"

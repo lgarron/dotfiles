@@ -1,6 +1,6 @@
 ## Git
 
-abbr -a g git
+_fish_abbreviate_binary_from_homebrew g git
 
 ### Helpers
 
@@ -428,10 +428,10 @@ abbr -a gab "git abandon"
 
 ## Related command abbreviations
 
-abbr -a tp tagpush
+_fish_abbreviate_binary_from_homebrew --lgarron tp tagpush
 abbr_anyarg tagpush r --retag
-abbr -a rmb rmbranch
-abbr -a rmt rmtag
+_fish_abbreviate_binary_from_homebrew --lgarron rmb rmbranch
+_fish_abbreviate_binary_from_homebrew --lgarron rmt rmtag
 
 abbr_anyarg tagpush l --local-only
 abbr_anyarg rmbranch l --local-only

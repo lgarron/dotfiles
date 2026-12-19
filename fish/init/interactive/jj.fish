@@ -1,6 +1,6 @@
 ## jj
 
-abbr -a j jj
+_fish_abbreviate_binary_from_homebrew j jj
 
 function _fish_abbr_jj_subcommand
     set -l abbrevation $argv[1]

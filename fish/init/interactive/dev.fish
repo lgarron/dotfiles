@@ -227,7 +227,7 @@ abbr_subcommand openscad-auto d "--variants default"
 ## Misc
 
 abbr -a cx "chmod +x"
-abbr -a p3 python3
+_fish_abbreviate_binary_from_homebrew p3 python3
 abbr -a dig xdig
 abbr -a tf terraform
 abbr -a sm script/manage
@@ -258,7 +258,7 @@ abbr -a nv 'open --url https://www.npmjs.com/package/(cat package.json | jq -r \
 abbr_anyarg avif q --qcolor
 abbr_anyarg avif r --resize
 
-abbr -a ds diskutil
+_fish_abbreviate_binary ds diskutil
 abbr_subcommand diskutil l list
 
 abbr -a lldb "env HOME=/Users/lgarron/.local/share/lldb-workaround/ lldb"

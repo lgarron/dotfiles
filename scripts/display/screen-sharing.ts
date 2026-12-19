@@ -152,12 +152,16 @@ export async function connect(args: SubcommandArgs<"connect">): Promise<void> {
     return MBP_16_INCH_NOTCHLESS_RESOLUTION;
   })();
 
-  const remoteCommand = new PrintableShellCommand(REMOTE_SCRIPT_PATH, [
-    "prep",
-    ["--disconnect-display", PRIMARY_EXTERNAL_DISPLAY],
-    ["--display", args.display],
-    newResolution.logicalResolutionString(),
-  ]);
+  const remoteCommand = new PrintableShellCommand(
+    "/opt/homebrew/bin/trampoline",
+    [
+      REMOTE_SCRIPT_PATH,
+      "prep",
+      ["--disconnect-display", PRIMARY_EXTERNAL_DISPLAY],
+      ["--display", args.display],
+      newResolution.logicalResolutionString(),
+    ],
+  );
 
   const command = new PrintableShellCommand("ssh", [
     "--",

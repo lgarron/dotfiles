@@ -9,7 +9,7 @@ if not status is-interactive
 end
 
 set fish_complete_path $HOME/Code/git/github.com/lgarron/dotfiles/fish/completions/ $fish_complete_path
-set fish_function_path $HOME/Code/git/github.com/lgarron/dotfiles/fish/functions/ $fish_function_path
+set fish_function_path $HOME/Code/git/github.com/lgarron/dotfiles/fish/functions/*/ $fish_function_path
 
 # Path
 

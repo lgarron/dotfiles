@@ -13,6 +13,7 @@ import { sourceFile } from "optique-helpers";
 import type { Path } from "path-class";
 import { Plural } from "plural-chain";
 import { PrintableShellCommand } from "printable-shell-command";
+import { notifyOption } from "../lib/notify.ts";
 import { byOption } from "../lib/optique.ts";
 import { monotonicNow } from "../lib/temporal/monotonicNow.ts";
 import { sleepDuration } from "../lib/temporal/sleep.ts";
@@ -32,6 +33,7 @@ function parseArgs() {
     object({
       sourceFile: argument(sourceFile({ mustExist: false })),
       poll: pollOption({ default: "true" }),
+      notify: notifyOption(),
     }),
     byOption(),
   );
@@ -114,6 +116,12 @@ export async function ffprobeFirstVideoStream({
 
 export async function poll(args: ReturnType<typeof parseArgs>): Promise<void> {
   console.log(await ffprobeFirstVideoStream(args));
+
+  args.notify?.send({
+    title: args.sourceFile.basename.path,
+    message: `Successfully polled for video file.`,
+    execute: { reveal: args.sourceFile },
+  });
 }
 
 if (import.meta.main) {

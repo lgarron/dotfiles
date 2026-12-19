@@ -62,6 +62,7 @@ abbr -a hxh hevcx-HEAD
 abbr_anyarg hevcx t --cache-in-temp-dir
 abbr_anyarg hevcx n "--notify pushover"
 abbr_anyarg hevcx c --crf
+abbr_anyarg hevcx s --single-pass
 
 abbr_anyarg fish p --private
 

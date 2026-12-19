@@ -229,8 +229,6 @@ abbr_subcommand openscad-auto d "--variants default"
 abbr -a cx "chmod +x"
 _fish_abbreviate_binary_from_homebrew p3 python3
 abbr -a dig xdig
-abbr -a tf terraform
-abbr -a sm script/manage
 abbr -a disk-speed-test '"/Applications/Blackmagic Disk Speed Test.app/Contents/MacOS/DiskSpeedTest" --cmd --dir'
 abbr -a unixtime 'date "+%s"'
 

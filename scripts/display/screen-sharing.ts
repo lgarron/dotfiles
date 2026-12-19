@@ -197,6 +197,12 @@ export async function connect(args: SubcommandArgs<"connect">): Promise<void> {
 }
 
 export async function prep(args: SubcommandArgs<"prep">): Promise<void> {
+  // Try to wake the screen.
+  new PrintableShellCommand("/usr/bin/caffeinate", [
+    "-u",
+    ["-t", "60"],
+  ]).spawnDetached();
+
   const display = await getByName(args.display);
   display.resolution.set(args.resolution);
 
@@ -206,9 +212,6 @@ export async function prep(args: SubcommandArgs<"prep">): Promise<void> {
     });
     displayToDisconnect?.disconnect();
   }
-
-  // Try to wake the screen.
-  new PrintableShellCommand("caffeinate", ["-u", ["-t", "60"]]).spawnDetached();
 }
 
 if (import.meta.main) {

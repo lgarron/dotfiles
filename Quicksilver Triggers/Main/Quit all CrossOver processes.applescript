@@ -1,1 +1,5 @@
-do shell script "pkill -9 CrossOver upc.exe Trackmania.exe conhost.exe upc.exe UplayWebCore.exe winedevice.exe svchost.exe rundll32.exe"
+on shell(command)
+	do shell script "/opt/homebrew/bin/trampoline " & command
+end shell
+
+shell("/Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/system/quit-all-crossover-processes.ts")

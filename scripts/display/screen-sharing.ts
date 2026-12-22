@@ -203,6 +203,7 @@ export async function prep(args: SubcommandArgs<"prep">): Promise<void> {
     .spawnDetached();
 
   const display = await getByName(args.display);
+  await display.connect();
   display.resolution.set(args.resolution);
 
   if (args.disconnectDisplay) {

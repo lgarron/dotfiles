@@ -136,6 +136,7 @@
 	"js/ts.inlayHints.propertyDeclarationTypes.enabled": true,
 	"js/ts.inlayHints.parameterTypes.enabled": true,
 	"js/ts.inlayHints.variableTypes.enabled": true,
+	"js/ts.preferences.importModuleSpecifierEnding": "js",
 	// Show all problems in the workspace.
 	"js/ts.tsserver.experimental.enableProjectDiagnostics": true,
 	"js/ts.preferences.autoImportSpecifierExcludeRegexes": [
@@ -317,7 +318,6 @@
 		"https://json.schemastore.org/": true,
 		"https://json-schema.org/": true,
 		"https://biomejs.dev": true
-	},
+	}
 	/******* Unsorted *********/
-	"js/ts.preferences.importModuleSpecifierEnding": "js"
 }

@@ -81,10 +81,6 @@ export async function fixDiskNamesMacOS(
       schema: diskMetadataSchema,
     });
     const expectedName = diskMetadata.name;
-    if (!expectedName) {
-      console.error("Missing name at: ", path);
-      numFailures++;
-    }
 
     if (currentVolumeName.path === expectedName) {
       console.log(`✅ ${formattedDiskName(currentVolumeName)}`);

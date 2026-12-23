@@ -22,6 +22,7 @@ import { PrintableShellCommand } from "printable-shell-command";
 import { notifyOption } from "../lib/notify.ts";
 import { byOption } from "../lib/optique.ts";
 import { TIMESTAMP_AND_GIT_HEAD_HASH } from "../lib/TIMESTAMP_AND_GIT_HEAD_HASH.ts";
+import { monotonicNow } from "../lib/temporal/monotonicNow.ts";
 import { transferFileDates } from "../lib/transferFileDates.ts";
 import { ffprobeFirstVideoStream, pollOption } from "./ffpoll.ts";
 import { ffvmaf } from "./ffvmaf.ts";
@@ -35,6 +36,8 @@ const BIT_RATE_SUFFIX_FACTORS = {
   b: 1,
 } as const;
 type BitRateSuffixFactor = keyof typeof BIT_RATE_SUFFIX_FACTORS;
+
+const NOTIFY_IF_POLL_DURATION_EXCEEDS = Temporal.Duration.from({ minutes: 15 });
 
 const CacheLocation = {
   XDGCacheDir: "xdgCacheDir",
@@ -211,11 +214,24 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     vmaf,
     transferTimestamps,
     reveal,
+    notify,
   } = args;
+
+  const startPollInstant = monotonicNow();
 
   // We `await` unconditionally regardless of whether we read any video stream
   // info, since we also use this to make sure the source is ready.
   const videoStream = await ffprobeFirstVideoStream({ sourceFile, poll });
+  const pollElapsedMinutes = monotonicNow()
+    .since(startPollInstant.add(NOTIFY_IF_POLL_DURATION_EXCEEDS))
+    .total("minutes");
+  if (pollElapsedMinutes > 0 && args.notify) {
+    notify?.send({
+      title: sourceFile.basename.path,
+      message: `Finished polling (${pollElapsedMinutes} minutes). Transcoding now…`,
+    });
+  }
+
   const vbvMaxRate =
     vbvMaxRateArg ??
     new BitRateInfo(Number.parseInt(videoStream.bit_rate, 10), "b");
@@ -387,11 +403,11 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
       }).success;
       // Excise some args that don't affect the output encoding.
       const {
-        cacheLocation,
-        notify,
-        poll,
-        transferTimestamps,
-        reveal,
+        cacheLocation: __,
+        notify: ___,
+        poll: ____,
+        transferTimestamps: _____,
+        reveal: ______,
         ...info
       } = command.info;
       notify?.send({

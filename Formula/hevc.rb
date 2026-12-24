@@ -9,8 +9,6 @@ class Hevc < Formula
   depends_on "lgarron/lgarron/reveal-macos"
   depends_on "ffmpeg"
   depends_on "bun" => [:build]
-  # TODO: https://github.com/orgs/Homebrew/discussions/5788
-  # depends_on cask: "handbrake"
 
   def install
     system "./repo-script/build-ts-scripts.ts", "video/hevc"

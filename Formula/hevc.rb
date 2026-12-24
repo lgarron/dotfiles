@@ -13,7 +13,7 @@ class Hevc < Formula
   # depends_on cask: "handbrake"
 
   def install
-    system "./repo-script/build-ts-scripts.ts", "video/hevc", "video/hevcx"
+    system "./repo-script/build-ts-scripts.ts", "video/hevc"
 
     bin.install "./.temp/bin/hevc" => "hevc"
     generate_completions_from_executable(bin/"hevc", "--completions")

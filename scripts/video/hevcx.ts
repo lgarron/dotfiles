@@ -96,6 +96,10 @@ class Poller {
     return monotonicNow().since(this.startPollInstant);
   }
 
+  get humanReadableElapsed(): string {
+    return `${Math.floor(this.elapsed.total("minutes"))} minutes`;
+  }
+
   shouldNotify(): boolean {
     return (
       Temporal.Duration.compare(this.elapsed, NOTIFY_IF_POLL_DURATION_EXCEEDS) >
@@ -247,7 +251,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     } catch (e) {
       await notify?.send({
         title: sourceFile.basename.path,
-        message: `Polling failed after ${Math.floor(poller.elapsed.total("minutes"))} minutes. Check if a video export failed.`,
+        message: `Polling failed after ${poller.humanReadableElapsed} minutes. Check if a video export failed.`,
       });
       throw e;
     }
@@ -255,7 +259,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
   if (poller.shouldNotify()) {
     await notify?.send({
       title: sourceFile.basename.path,
-      message: `Finished polling (${Math.floor(poller.elapsed.total("minutes"))} minutes). Transcoding now…`,
+      message: `Finished polling (${poller.humanReadableElapsed} minutes). Transcoding now…`,
     });
   }
 

@@ -101,7 +101,7 @@
                         "manipulators": [
                             {
                                 "from": { "key_code": "f12" },
-                                "to": [{ "shell_command": "/opt/homebrew/bin/fish --no-config /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macos/macos-app-screenshot.fish" }],
+                                "to": [{ "shell_command": "/opt/homebrew/bin/trampoline /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macOS/macos-app-screenshot.ts" }],
                                 "type": "basic"
                             }
                         ]
@@ -114,7 +114,7 @@
                                     "key_code": "f12",
                                     "modifiers": { "mandatory": ["shift"] }
                                 },
-                                "to": [{ "shell_command": "/opt/homebrew/bin/fish --no-config /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macos/macos-app-screenshot.fish --reveal" }],
+                                "to": [{ "shell_command": "/opt/homebrew/bin/trampoline /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macOS/macos-app-screenshot.ts --reveal" }],
                                 "type": "basic"
                             }
                         ]
@@ -186,7 +186,7 @@
                         "manipulators": [
                             {
                                 "from": { "key_code": "print_screen" },
-                                "to": [{ "shell_command": "/opt/homebrew/bin/fish --no-config /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macos/macos-app-screenshot.fish" }],
+                                "to": [{ "shell_command": "/opt/homebrew/bin/trampoline /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macOS/macos-app-screenshot.ts" }],
                                 "type": "basic"
                             }
                         ]
@@ -199,7 +199,7 @@
                                     "key_code": "print_screen",
                                     "modifiers": { "mandatory": ["shift"] }
                                 },
-                                "to": [{ "shell_command": "/opt/homebrew/bin/fish --no-config /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macos/macos-app-screenshot.fish --reveal" }],
+                                "to": [{ "shell_command": "/opt/homebrew/bin/trampoline /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macOS/macos-app-screenshot.ts --reveal" }],
                                 "type": "basic"
                             }
                         ]
@@ -212,7 +212,7 @@
                                     "key_code": "print_screen",
                                     "modifiers": { "mandatory": ["option"] }
                                 },
-                                "to": [{ "shell_command": "/opt/homebrew/bin/fish --no-config /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macos/macos-app-screenshot.fish --front-window-shadowed-png" }],
+                                "to": [{ "shell_command": "/opt/homebrew/bin/trampoline /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macOS/macos-app-screenshot.ts --surface front-window" }],
                                 "type": "basic"
                             }
                         ]
@@ -225,7 +225,7 @@
                                     "key_code": "print_screen",
                                     "modifiers": { "mandatory": ["shift", "option"] }
                                 },
-                                "to": [{ "shell_command": "/opt/homebrew/bin/fish --no-config /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macos/macos-app-screenshot.fish --front-window-shadowed-png --reveal" }],
+                                "to": [{ "shell_command": "/opt/homebrew/bin/trampoline /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macOS/macos-app-screenshot.ts --surface front-window --reveal" }],
                                 "type": "basic"
                             }
                         ]
@@ -235,7 +235,7 @@
                         "manipulators": [
                             {
                                 "from": { "key_code": "scroll_lock" },
-                                "to": [{ "shell_command": "/opt/homebrew/bin/fish --no-config /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macos/macos-app-screenshot.fish --front-window-shadowless-jpg" }],
+                                "to": [{ "shell_command": "/opt/homebrew/bin/trampoline /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macOS/macos-app-screenshot.ts --surface front-window --include-window-shadow false" }],
                                 "type": "basic"
                             }
                         ]
@@ -248,7 +248,7 @@
                                     "key_code": "scroll_lock",
                                     "modifiers": { "mandatory": ["shift"] }
                                 },
-                                "to": [{ "shell_command": "/opt/homebrew/bin/fish --no-config /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macos/macos-app-screenshot.fish --front-window-shadowless-jpg --reveal" }],
+                                "to": [{ "shell_command": "/opt/homebrew/bin/trampoline /Users/lgarron/Code/git/github.com/lgarron/dotfiles/scripts/macOS/macos-app-screenshot.ts --surface front-window --include-window-shadow false --reveal" }],
                                 "type": "basic"
                             }
                         ]

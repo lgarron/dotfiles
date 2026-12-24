@@ -84,6 +84,26 @@ class BitRateInfo {
   }
 }
 
+class Poller {
+  public readonly startPollInstant = monotonicNow();
+  public readonly notify: boolean;
+
+  constructor(options: { notify: boolean }) {
+    this.notify = options.notify;
+  }
+
+  get elapsed(): Temporal.Duration {
+    return monotonicNow().since(this.startPollInstant);
+  }
+
+  shouldNotify(): boolean {
+    return (
+      Temporal.Duration.compare(this.elapsed, NOTIFY_IF_POLL_DURATION_EXCEEDS) >
+      0
+    );
+  }
+}
+
 export function parseArgs() {
   return run(
     merge(
@@ -217,18 +237,25 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     notify,
   } = args;
 
-  const startPollInstant = monotonicNow();
+  const poller = new Poller({ notify: !!args.notify });
 
   // We `await` unconditionally regardless of whether we read any video stream
   // info, since we also use this to make sure the source is ready.
-  const videoStream = await ffprobeFirstVideoStream({ sourceFile, poll });
-  const pollElapsedMinutes = monotonicNow()
-    .since(startPollInstant.add(NOTIFY_IF_POLL_DURATION_EXCEEDS))
-    .total("minutes");
-  if (pollElapsedMinutes > 0 && args.notify) {
-    notify?.send({
+  const videoStream = await (async () => {
+    try {
+      return await ffprobeFirstVideoStream({ sourceFile, poll });
+    } catch (e) {
+      await notify?.send({
+        title: sourceFile.basename.path,
+        message: `Polling failed after ${Math.floor(poller.elapsed.total("minutes"))} minutes. Check if a video export failed.`,
+      });
+      throw e;
+    }
+  })();
+  if (poller.shouldNotify()) {
+    await notify?.send({
       title: sourceFile.basename.path,
-      message: `Finished polling (${pollElapsedMinutes} minutes). Transcoding now…`,
+      message: `Finished polling (${Math.floor(poller.elapsed.total("minutes"))} minutes). Transcoding now…`,
     });
   }
 
@@ -410,7 +437,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
         reveal: ______,
         ...info
       } = command.info;
-      notify?.send({
+      await notify?.send({
         title: sourceFile.basename.path,
         message: `Finished pass ${i}/${passes.length} with args: ${JSON.stringify(info)}`,
         execute: { reveal: outputFile },

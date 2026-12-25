@@ -22,7 +22,7 @@ RUN bash ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/lev
 
 ARG LEVEL_2_REF="main"
 RUN cd ~/Code/git/github.com/lgarron/dotfiles && git fetch && git checkout $LEVEL_2_REF
-RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-2/bootstrap-2a-linux-core.fish $VARIANT
+RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-2/bootstrap-2a-linux-core.fish
 ARG VARIANT="--default"
 RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-2/bootstrap-2b-rust-homebrew.fish $VARIANT
 RUN /home/linuxbrew/.linuxbrew/bin/fish ~/Code/git/github.com/lgarron/dotfiles/setup/linux/debian-container/level-2/bootstrap-2c-rustup.fish $VARIANT

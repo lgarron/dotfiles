@@ -4,10 +4,10 @@
 # @fish-lsp-disable-next-line
 argparse default minimal -- $argv
 
-export CARGO_HOME=$XDG_DATA_HOME/cargo
-export RUSTUP_HOME=$XDG_DATA_HOME/rustup
-
 if not set -ql _flag_minimal
+    set -x CARGO_HOME $XDG_DATA_HOME/cargo
+    set -x RUSTUP_HOME $XDG_DATA_HOME/rustup
+
     # Rust
     # @fish-lsp-disable-next-line 7001
     apt install --yes build-essential || exit 1

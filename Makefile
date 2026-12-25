@@ -69,7 +69,7 @@ linux: \
 # Sourcing symlinked `.fish` files doesn't seem to work on Dreamhost, so we have to copy all the files we want `fish` to use. 😕
 .PHONY: dreamhost
 dreamhost: common
-	echo "${HOME}/.local/share/binaries/linux-x64/fish" > ~/.bash_profile
+	printf "%s/.local/share/binaries/linux-x64/fish" ${HOME} > ~/.bash_profile
 	echo "exit" >> ~/.bash_profile
 
 ########

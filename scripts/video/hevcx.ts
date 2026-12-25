@@ -24,6 +24,7 @@ import { byOption } from "../lib/optique.ts";
 import { TIMESTAMP_AND_GIT_HEAD_HASH } from "../lib/TIMESTAMP_AND_GIT_HEAD_HASH.ts";
 import { monotonicNow } from "../lib/temporal/monotonicNow.ts";
 import { transferFileDates } from "../lib/transferFileDates.ts";
+import { digitalHMMSS } from "./ffpoll/backoff.ts";
 import { ffprobeFirstVideoStream, pollOption } from "./ffpoll.ts";
 import { ffvmaf } from "./ffvmaf.ts";
 
@@ -97,7 +98,7 @@ class Poller {
   }
 
   get humanReadableElapsed(): string {
-    return `${Math.floor(this.elapsed.total("minutes"))} minutes`;
+    return digitalHMMSS(this.elapsed);
   }
 
   shouldNotify(): boolean {
@@ -251,7 +252,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
     } catch (e) {
       await notify?.send({
         title: sourceFile.basename.path,
-        message: `Polling failed after ${poller.humanReadableElapsed} minutes. Check if a video export failed.`,
+        message: `Polling failed after ${poller.humanReadableElapsed} elapsed. Check if a video export failed.`,
       });
       throw e;
     }
@@ -259,7 +260,7 @@ export async function hevcx(args: ReturnType<typeof parseArgs>): Promise<void> {
   if (poller.shouldNotify()) {
     await notify?.send({
       title: sourceFile.basename.path,
-      message: `Finished polling (${poller.humanReadableElapsed} minutes). Transcoding now…`,
+      message: `Finished polling (${poller.humanReadableElapsed} elapsed). Transcoding now…`,
     });
   }
 

@@ -1,6 +1,7 @@
 import { monotonicNow } from "../../lib/temporal/monotonicNow.ts";
 
-function digitalHMMSS(duration: Temporal.Duration): string {
+// TODO: support showing MM:SS or M:SS if the duration is short enough.
+export function digitalHMMSS(duration: Temporal.Duration): string {
   return duration
     .round({ largestUnit: "hour", smallestUnit: "second" })
     .toLocaleString("en", {

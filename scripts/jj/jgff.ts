@@ -1,6 +1,6 @@
 #!/usr/bin/env -S bun run --
 
-import { object } from "@optique/core";
+import { choice, object, option, withDefault } from "@optique/core";
 import { run } from "@optique/run";
 import { Plural } from "plural-chain";
 import { PrintableShellCommand } from "printable-shell-command";
@@ -8,7 +8,15 @@ import { askYesNo } from "../lib/askYesNo.ts";
 import { byOption } from "../lib/optique.ts";
 
 function parseArgs() {
-  return run(object({}), byOption());
+  return run(
+    object({
+      runMakeSetup: withDefault(
+        option("--run-make-setup", choice(["ask", "always", "never"])),
+        "ask",
+      ),
+    }),
+    byOption(),
+  );
 }
 
 async function hasMakeSetupTarget(): Promise<boolean> {
@@ -25,7 +33,7 @@ async function hasMakeSetupTarget(): Promise<boolean> {
   return false;
 }
 
-export async function jgff(_args: ReturnType<typeof parseArgs>): Promise<void> {
+export async function jgff(args: ReturnType<typeof parseArgs>): Promise<void> {
   await new PrintableShellCommand("jj", ["git", "fetch"]).shellOut({
     print: "inline",
   });
@@ -77,15 +85,16 @@ export async function jgff(_args: ReturnType<typeof parseArgs>): Promise<void> {
     }
   }
 
-  if (await hasMakeSetupTarget()) {
+  if (args.runMakeSetup !== "never" && (await hasMakeSetupTarget())) {
     const makeSetupCommand = new PrintableShellCommand("make", ["setup"]);
     if (
-      await askYesNo(
+      args.runMakeSetup === "always" ||
+      (await askYesNo(
         `\nRun \`${makeSetupCommand.getPrintableCommand({ style: ["gray", "bold"], argumentLineWrapping: "inline" })}\`?`,
         {
           default: "y",
         },
-      )
+      ))
     ) {
       await makeSetupCommand.shellOut({ print: "inline" });
     }

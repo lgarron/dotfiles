@@ -4,10 +4,10 @@
 # other shells is often known as the `rc` file, and `rc` is easy to type.
 abbr -a rc "source $HOME/.config/fish/config.fish"
 
-abbr -a rcu "cd $DOTFILES_FOLDER && ./scripts/jj/jgff.ts && make fish && cd - && source $HOME/.config/fish/config.fish"
+abbr -a rcu "cd $DOTFILES_FOLDER && ./scripts/jj/jgff.ts --run-make-setup always && make fish && cd - && source $HOME/.config/fish/config.fish"
 # `hostname -d` returns `dreamhost.com` for `iad1-shared-b8-17.dreamhost.com`.
 if [ "$CODESPACES" = true ] || contains "dreamhost.com" ({command --search hostname &>/dev/null && hostname -d} || true)
-    abbr -a rcuf "cd $DOTFILES_FOLDER && jj git fetch && jj new main@origin && make fish && cd - && source $HOME/.config/fish/config.fish"
+    abbr -a rcuf "cd $DOTFILES_FOLDER && jj git fetch && jj new main@origin && make setup fish && cd - && source $HOME/.config/fish/config.fish"
 end
 
 abbr -a dff "cd $DOTFILES_FOLDER"

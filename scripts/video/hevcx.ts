@@ -38,7 +38,7 @@ const BIT_RATE_SUFFIX_FACTORS = {
 } as const;
 type BitRateSuffixFactor = keyof typeof BIT_RATE_SUFFIX_FACTORS;
 
-const NOTIFY_IF_POLL_DURATION_EXCEEDS = Temporal.Duration.from({ minutes: 15 });
+const NOTIFY_IF_POLL_DURATION_EXCEEDS = Temporal.Duration.from({ minutes: 1 });
 
 const CacheLocation = {
   XDGCacheDir: "xdgCacheDir",

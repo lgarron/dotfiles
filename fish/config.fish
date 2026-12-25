@@ -62,6 +62,8 @@ if command -qs code
     set -xg VISUAL (command -v code)" --wait --"
     set -xg EDITOR (command -v code)" --wait --"
 else
+    # Resetting the var seems to be necessary for errorless idempotency on some systems.
+    set -e EDITOR
     set -xg EDITOR nano
 end
 

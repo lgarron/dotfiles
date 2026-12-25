@@ -57,9 +57,13 @@ _load_or_fail_dotfile_import interactive/commandline
 
 ### Editors
 
-# TODO: https://github.com/microsoft/vscode/issues/139634
-set -xg VISUAL (command -v code)" --wait --"
-set -xg EDITOR (command -v code)" --wait --"
+if command -qs code
+    # TODO: https://github.com/microsoft/vscode/issues/139634
+    set -xg VISUAL (command -v code)" --wait --"
+    set -xg EDITOR (command -v code)" --wait --"
+else
+    set -xg EDITOR nano
+end
 
 # Theme
 

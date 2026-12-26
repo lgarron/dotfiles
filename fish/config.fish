@@ -53,6 +53,16 @@ _load_or_fail_dotfile_import interactive/jj
 _load_or_fail_dotfile_import interactive/dev
 _load_or_fail_dotfile_import interactive/commandline
 
+## Protfiles
+
+set -l CONFIG_DYNAMIC $HOME/.config/fish/config.dynamic.fish
+if test -f $CONFIG_DYNAMIC
+    if [ "$_FISH_MANUAL_RELOAD" = true ]
+        echo "  ↪ 🐠 $CONFIG_DYNAMIC"
+    end
+    source $CONFIG_DYNAMIC
+end
+
 ### Abbrevation definition helpers
 
 ### Editors

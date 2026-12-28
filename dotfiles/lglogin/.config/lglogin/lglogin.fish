@@ -57,6 +57,11 @@ niceplz --sudo
 
 $HOME/Code/git/github.com/lgarron/dotfiles/scripts/system/pcaffeinate.ts --disown -- Trackmania
 
+# It seems Homebrew automatically links these when building formulas, even if `rust` is purely used as a build-only dependency. We have to clean up after the fact.
+if command -qs /opt/homebrew/bin/cargo
+    brew unlink rust rustup || true
+end
+
 # Delete Bambu Studio logs
 
 # The logs can

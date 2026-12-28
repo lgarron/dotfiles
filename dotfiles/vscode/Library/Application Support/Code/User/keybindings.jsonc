@@ -30,7 +30,7 @@
     "command": "workbench.action.terminal.sendSequence",
     "when": "terminalFocus",
     "args": {
-  	    "text": "'${relativeFile}'"
+  	    "text": "'./${relativeFile}'"
     }
   },
   {

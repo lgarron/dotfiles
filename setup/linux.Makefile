@@ -1,5 +1,10 @@
 .PHONY: linux-setup
-linux-setup: fish linux-fish-default-shell
+linux-setup: \
+	fish \
+	linux-fish-default-shell \
+	jj \
+	ripgrep \
+	zellij
 
 .PHONY: linux-fish-default-shell
 linux-fish-default-shell:

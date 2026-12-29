@@ -39,7 +39,8 @@ class ScriptSource {
     // We have to shell out because of: https://github.com/oven-sh/bun/issues/12629
     await new PrintableShellCommand("bun", [
       "build",
-      ["--target", "bun"],
+      // Using `bun` as a target seems to produce non-ESM code?
+      ["--target", "node"],
       ["--sourcemap=inline"],
       [
         "--define",

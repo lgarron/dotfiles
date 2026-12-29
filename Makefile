@@ -306,6 +306,16 @@ build-lgarron-debian-minimal:
 save-lgarron-debian-minimal:
 	./setup/linux/debian-container/save.fish --minimal
 
+.PHONY: load-lgarron-debian-minimal-from-trenzalore
+load-lgarron-debian-minimal-from-trenzalore:
+	container system start --disable-kernel-install
+	container image load --input /Volumes/Trenzalore/LGFS/Containers/lgarron-debian-minimal.dotfiles@*.tar
+
+.PHONY: load-lgarron-debian-from-trenzalore
+load-lgarron-debian-from-trenzalore:
+	container system start --disable-kernel-install
+	container image load --input /Volumes/Trenzalore/LGFS/Containers/lgarron-debian.dotfiles@*.tar
+
 ########
 
 .PHONY: rustup

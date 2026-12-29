@@ -199,7 +199,6 @@ function _fish_cancel_lcars --on-event fish_cancel
         (set_color $_FISH_PROMPT_LCARS_HEADER_COLOR) \
         "─"
     echo ""
-    set_color $_FISH_PROMPT_LCARS_HEADER_COLOR
 
     if [ "$(uname)" = Darwin ]
         echo ""

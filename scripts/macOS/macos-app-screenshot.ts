@@ -103,9 +103,7 @@ export async function executeScript(
     `${timestamp} — ${tempNonce}.${args.extension}`,
   );
 
-  const screencaptureArgs: ConstructorParameters<
-    typeof PrintableShellCommand
-  >[1] = [];
+  const screencaptureArgs: PrintableShellCommand.Args = [];
   if (args.dynamicRange === "HDR") {
     screencaptureArgs.push("-H");
   }

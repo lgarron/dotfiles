@@ -331,4 +331,4 @@ rustup:
 			--yes \
 			--default-toolchain stable \
 			--profile minimal \
-			--no-modify-path 
+			--no-modify-path

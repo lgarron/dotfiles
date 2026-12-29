@@ -62,6 +62,12 @@ pythagoras: \
 	rustup \
 	hushlogin # for SSH
 
+.PHONY: hippasus
+hippasus: \
+	mac-common \
+	rustup \
+	hushlogin # for SSH
+
 .PHONY: linux
 linux: \
 	common

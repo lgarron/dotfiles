@@ -200,7 +200,7 @@ function _fish_cancel_lcars --on-event fish_cancel
         "─"
     echo ""
 
-    if [ "$(uname)" = Darwin ]
+    if [ "$TERM_PROGRAM" = "iTerm.app" ]
         echo ""
         echo ""
     else

@@ -85,11 +85,12 @@ export async function run(args: SubcommandArgs<"run">): Promise<void> {
       return null;
     }
   })();
-  const tempDir = await Path.makeTempDir("contain-");
-  console.log(`Temp dir: ${tempDir.blue}`);
 
   const repoArgs: (string | Path)[][] = [];
   if (workspaceRoot) {
+    const tempDir = await Path.makeTempDir("contain-");
+    console.log(`Temp dir: ${tempDir.blue}`);
+
     repoArgs.push(["--cwd", workspaceRoot]);
     repoArgs.push([
       "--mount",

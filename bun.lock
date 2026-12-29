@@ -18,7 +18,7 @@
         "optique-helpers": ">=0.1.11",
         "path-class": ">=0.18.0",
         "plural-chain": ">=0.2.3",
-        "printable-shell-command": "^5.3.3",
+        "printable-shell-command": "^5.3.4",
         "trash": "^10.0.0",
         "xdg-basedir": "^5.1.0",
         "zod": "^4.6.5",
@@ -397,7 +397,7 @@
 
     "pretty-ms": ["pretty-ms@9.3.1", "", { "dependencies": { "parse-ms": "^4.0.0" } }, "sha512-HzMy3Geq23nVALD/M2LliU+F+M+gVNsvkQWWqeBZ8HDiCgzo6YPJ/Omrmtq24EFrIsk0a3EkQGEd7bDOo+IhGA=="],
 
-    "printable-shell-command": ["printable-shell-command@5.3.3", "", { "dependencies": { "path-class": ">=0.15.1" } }, "sha512-1JDx44t2iCFazzhkD2xo/9PKUaEGOdt/51MCc2ytauUHpv/bI2lnWg+dWlP3aNFU3d5JVt2R+NGa1uJhM3xGtQ=="],
+    "printable-shell-command": ["printable-shell-command@5.3.4", "", { "dependencies": { "path-class": ">=0.15.1" } }, "sha512-k94ruTMMkaC6OB/J0oL5ibuwuXOuoybv2s+KsZj99uj3qGK/0PIOV7s+T5ihI6Bs+sfrOMSVMa10XmZz7pghEg=="],
 
     "process": ["process@0.11.10", "", {}, "sha512-cdGef/drWFoydD1JsMzuFf8100nZl+GT+yacc2bEced5f9Rjk4z+WtFUTBu9PhOi9j/jfmBPu0mMEY4wIdAF8A=="],
 

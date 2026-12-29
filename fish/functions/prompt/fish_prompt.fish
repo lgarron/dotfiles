@@ -199,6 +199,13 @@ function _fish_cancel_lcars --on-event fish_cancel
         (set_color $_FISH_PROMPT_LCARS_HEADER_COLOR) \
         "─"
     echo ""
-    echo ""
     set_color $_FISH_PROMPT_LCARS_HEADER_COLOR
+
+    if [ "$(uname)" = Darwin ]
+        echo ""
+        echo ""
+    else
+        # For some reason, this is needed outside macOS.
+        fish_prompt
+    end
 end

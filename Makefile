@@ -190,7 +190,7 @@ include setup/mac.Makefile
 
 # We match the convention from https://github.com/lgarron/Makefile-convention
 .PHONY: setup
-setup: setup-caveat setup-npm-packages
+setup: setup-caveat setup-npm-packages setup-repo-jj
 
 .PHONY: setup-caveat
 setup-caveat:
@@ -199,6 +199,10 @@ setup-caveat:
 .PHONY: setup-npm-packages
 setup-npm-packages:
 	bun install --frozen-lockfile
+
+.PHONY: setup-repo-jj
+setup-repo-jj: jj
+	jj root &>/dev/null || jj git init --colocate .
 
 .PHONY: set-dotfiles-repo-email
 set-dotfiles-repo-email:

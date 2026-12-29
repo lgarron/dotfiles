@@ -330,3 +330,7 @@ abbr -a dc --function (_curry _complete_lgarron_debian_run)
 abbr -a dmi --function (_curry _complete_lgarron_debian_run --minimal --interactive)
 # *d*ebian *m*inimal *c*ommand
 abbr -a dmc --function (_curry _complete_lgarron_debian_run --minimal)
+
+abbr -a d dev
+abbr -a dr "dev run"
+abbr -a dm "dev run --minimal"
